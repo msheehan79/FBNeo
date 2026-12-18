@@ -1566,16 +1566,18 @@ void retro_run()
 		UINT32 old_nFrameskipType = nFrameskipType;
 		UINT32 old_nNewWidth = nNewWidth;
 		UINT32 old_nNewHeight = nNewHeight;
+		bool old_core_aspect_par = core_aspect_par;
 
 		check_variables();
 
 		apply_dipswitches_from_variables();
 		apply_cheats_from_variables();
 
-		// change orientation/geometry if vertical mode was toggled on/off
-		if (old_nVerticalMode != nVerticalMode)
+		// change orientation/geometry if vertical mode was toggled on/off or the aspect ratio mode changed
+		if (old_nVerticalMode != nVerticalMode || old_core_aspect_par != core_aspect_par)
 		{
-			SetRotation();
+			if (old_nVerticalMode != nVerticalMode)
+				SetRotation();
 			struct retro_system_av_info av_info;
 			retro_get_system_av_info(&av_info);
 			environ_cb(RETRO_ENVIRONMENT_SET_GEOMETRY, &av_info);
@@ -1614,6 +1616,23 @@ void retro_get_system_av_info(struct retro_system_av_info *info)
 			game_aspect_y = temp;
 		}
 #endif
+		// 1:1 pixel aspect ratio: use the native resolution instead of the original display's aspect ratio
+		if (core_aspect_par && nGameWidth > 0 && nGameHeight > 0)
+		{
+			int par_x = nGameWidth;
+			int par_y = nGameHeight;
+			// the game's frame buffer isn't always in the same orientation as the display aspect ratio
+			// (e.g. vertical games, 3:4 aspect with a landscape buffer), so match it before the
+			// rotation handling below, which then treats both modes the same way
+			if ((game_aspect_x < game_aspect_y) != (par_x < par_y))
+			{
+				int temp = par_x;
+				par_x = par_y;
+				par_y = temp;
+			}
+			game_aspect_x = par_x;
+			game_aspect_y = par_y;
+		}
 	}
 	else
 	{

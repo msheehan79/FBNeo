@@ -61,6 +61,7 @@ bool bPatchedRomsetsEnabled           = true;
 bool bLibretroSupportsAudioBuffStatus = false;
 bool bLowPassFilterEnabled            = false;
 bool bRumbleEnabled                   = true;
+bool core_aspect_par                  = false;
 UINT32 nVerticalMode                  = 0;
 UINT32 nNewWidth                      = 640;
 UINT32 nNewHeight                     = 480;
@@ -117,6 +118,20 @@ static struct retro_core_option_v2_definition var_fbneo_vertical_mode = {
 		{ NULL,             NULL },
 	},
 	"disabled"
+};
+static struct retro_core_option_v2_definition var_fbneo_aspect_ratio = {
+	"fbneo-aspect-ratio",
+	"Aspect ratio",
+	NULL,
+	"Choose how the image is scaled to the screen. DAR (Display Aspect Ratio) uses the aspect ratio of the original display, e.g. 4:3 for most arcade monitors. PAR (Pixel Aspect Ratio) shows square 1:1 pixels, so the aspect ratio follows the game's native resolution.",
+	NULL,
+	"video",
+	{
+		{ "DAR", "DAR (Original Display)" },
+		{ "PAR", "PAR (1:1 Square Pixels)" },
+		{ NULL,   NULL },
+	},
+	"DAR"
 };
 static struct retro_core_option_v2_definition var_fbneo_force_60hz = {
 	"fbneo-force-60hz",
@@ -1082,6 +1097,8 @@ void set_environment()
 	var_fbneo_vertical_mode.values[4].value                = RETRO_VERTICAL_VALUE_4;
 	vars_systems.push_back(&var_fbneo_vertical_mode);
 
+	vars_systems.push_back(&var_fbneo_aspect_ratio);
+
 	// Add the frameskip core options
 	if (bLibretroSupportsAudioBuffStatus)
 	{
@@ -1634,6 +1651,12 @@ void check_variables(void)
 			nVerticalMode = 4;
 		else
 			nVerticalMode = 0;
+	}
+
+	var.key = var_fbneo_aspect_ratio.key;
+	if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value)
+	{
+		core_aspect_par = (strcmp(var.value, "PAR") == 0);
 	}
 
 	var.key = var_fbneo_force_60hz.key;
