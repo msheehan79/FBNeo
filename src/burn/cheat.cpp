@@ -81,6 +81,10 @@ void CpuCheatRegister(INT32 nCPU, cpu_core_config *config)
 
 	s_ptr->cpuconfig = config;
 	s_ptr->nCPU = nCPU;
+	s_ptr->read_logical = NULL;
+	s_ptr->write_logical = NULL;
+	s_ptr->read_physical = NULL;
+	s_ptr->write_physical = NULL;
 
 #ifndef __LIBRETRO__
 	bprintf(0, _T("CPU-registry: %S cpu #%d ...\n"), s_ptr->cpuconfig->cpu_name, nCPU);
@@ -97,8 +101,42 @@ static void CpuCheatRegisterInit()
 		cheat_core *s_ptr = &cpus[i];
 		s_ptr->cpuconfig = &dummy_config;
 		s_ptr->nCPU = i;
+		s_ptr->read_logical = NULL;
+		s_ptr->write_logical = NULL;
+		s_ptr->read_physical = NULL;
+		s_ptr->write_physical = NULL;
 	}
 	cheat_core_init_pointer = 0;
+}
+
+static cheat_core* CpuCheatViewEntry(INT32 nCheatCpu)
+{
+	if (nCheatCpu == CHEAT_CPU_LAST) nCheatCpu = cheat_core_init_pointer - 1;
+
+	if (nCheatCpu < 0 || nCheatCpu >= cheat_core_init_pointer) {
+		bprintf(0, _T("CpuCheatSetLogical/Physical: no cheat cpu #%d\n"), nCheatCpu);
+		return NULL;
+	}
+
+	return &cpus[nCheatCpu];
+}
+
+void CpuCheatSetLogical(INT32 nCheatCpu, UINT8 (*read)(UINT32), void (*write)(UINT32, UINT8))
+{
+	cheat_core* s_ptr = CpuCheatViewEntry(nCheatCpu);
+	if (s_ptr == NULL) return;
+
+	s_ptr->read_logical = read;
+	s_ptr->write_logical = write;
+}
+
+void CpuCheatSetPhysical(INT32 nCheatCpu, UINT8 (*read)(UINT32), void (*write)(UINT32, UINT8))
+{
+	cheat_core* s_ptr = CpuCheatViewEntry(nCheatCpu);
+	if (s_ptr == NULL) return;
+
+	s_ptr->read_physical = read;
+	s_ptr->write_physical = write;
 }
 
 // MAME xml cheat scripts
@@ -106,7 +144,9 @@ static void CpuCheatRegisterInit()
 // Each cheat holds up to four scripts (on, off, run, change). A script is a list of
 // actions "<action condition="expr">expr</action>" and outputs. Expressions use the
 // MAME debugger syntax: numbers are hex by default, memory is accessed with
-// [tag.]<space><size>@address, e.g. maincpu.pb@ff8049=3c or temp0=maincpu.pw@(a0+param).
+// [tag.][l|p]<space><size>@address, e.g. maincpu.pb@ff8049=3c or temp0=maincpu.pw@(a0+param).
+// "lpb@" is logical (through the cpu's banking / mmu), "ppb@" physical (bypassing it), plain
+// "pb@" uses the cpu's cheat read / write as it always has (see CpuCheatSetLogical / Physical).
 // Expressions are compiled into a node tree when the cheat file is loaded and
 // evaluated every frame from CheatApply().
 
@@ -121,6 +161,8 @@ enum {
 
 #define EXMEM_BIGENDIAN		0x01
 #define EXMEM_BITADDRESS	0x02	// tms34010: MAME addresses are bit addresses
+#define EXMEM_LOGICAL		0x04	// "lpb@": through the cpu's banking / mmu
+#define EXMEM_PHYSICAL		0x08	// "ppb@": physical address, no banking / mmu
 
 struct CheatExpr {
 	UINT8 nOp;
@@ -178,6 +220,7 @@ struct CheatScript {
 #define SCRIPT_TAG_LEN		64
 
 static char szScriptCpuTag[SCRIPT_MAX_TAGS][SCRIPT_TAG_LEN];
+static INT32 nScriptCpuMap[SCRIPT_MAX_TAGS];	// fbneo cheat cpu number of each tag, -1 = none fits
 static INT32 nScriptCpuTags = 0;
 
 static UINT32 nScriptFrame = 0;
@@ -217,12 +260,73 @@ static void ScriptCpuTagName(const char* pszTag, char* pszOut)
 	pszOut[i] = 0;
 }
 
+// returns the cpu number for a (non-main) tag, -1 when there's none for it
 static INT32 ScriptFindCpuTag(const char* pszName)
 {
 	for (INT32 i = 0; i < nScriptCpuTags; i++) {
-		if (strcmp(szScriptCpuTag[i], pszName) == 0) return i;
+		if (strcmp(szScriptCpuTag[i], pszName) == 0) return nScriptCpuMap[i];
 	}
 	return -1;
+}
+
+// can the cpu reach the highest address the cheats use with its tag?
+static INT32 ScriptCpuFits(INT32 nCpu, UINT64 nMaxAddress)
+{
+	cpu_core_config* pConfig = cpus[nCpu].cpuconfig;
+	if (pConfig == NULL) return 0;
+
+	if (strcmp(pConfig->cpu_name, "TMS34010") == 0) nMaxAddress >>= 3;	// MAME uses bit addresses there
+
+	UINT64 nSize = pConfig->nMemorySize;
+	if (nSize == 0 || ((nSize + 1) & nSize) == 0) return 1;	// no size, or a mask (the core translates)
+
+	return (nMaxAddress < nSize) ? 1 : 0;
+}
+
+// MAME tags which name a particular kind of cpu
+static INT32 ScriptCpuHint(const char* pszTag, INT32 nCpu)
+{
+	static const char* pszHints[][2] = {
+		{ "prot", "arm" },	// PGM / IGS027A protection
+		{ NULL, NULL }
+	};
+
+	cpu_core_config* pConfig = cpus[nCpu].cpuconfig;
+	if (pConfig == NULL) return 0;
+
+	char szCpuName[32];
+	INT32 i;
+	for (i = 0; pConfig->cpu_name[i] && i < 31; i++) szCpuName[i] = tolower(pConfig->cpu_name[i]);
+	szCpuName[i] = 0;
+
+	for (i = 0; pszHints[i][0]; i++) {
+		if (strcmp(pszTag, pszHints[i][0]) == 0 && strstr(szCpuName, pszHints[i][1])) return 1;
+	}
+
+	return 0;
+}
+
+static INT32 ScriptIsWordChar(char c);
+
+// literal address after '@' (hex, MAME's default), 0 when it's an expression
+static INT32 ScriptLiteralAddress(const char* p, UINT64* pnAddress)
+{
+	while (*p == ' ') p++;
+
+	if (*p == '$') p++;
+	else if (p[0] == '0' && (p[1] == 'x' || p[1] == 'X')) p += 2;
+
+	UINT64 nAddress = 0;
+	INT32 nDigits = 0;
+
+	for (; isxdigit((UINT8)*p); p++, nDigits++) {
+		nAddress = (nAddress << 4) | (isdigit((UINT8)*p) ? (*p - '0') : (tolower(*p) - 'a' + 10));
+	}
+
+	if (nDigits == 0 || nDigits > 16 || ScriptIsWordChar(*p)) return 0;
+
+	*pnAddress = nAddress;
+	return 1;
 }
 
 static INT32 ScriptIsWordChar(char c)
@@ -230,13 +334,16 @@ static INT32 ScriptIsWordChar(char c)
 	return isalnum((UINT8)c) || c == '_' || c == ':' || c == '.';
 }
 
-// Collect the cpu tags in the order they're first used. The cpu numbers of the
-// cheat engine follow the order the driver registers its cpus, usually main cpu
-// first, then the sound / sub cpus. "maincpu" is always cpu 0 and the other tags
-// follow in order of appearance. Without a "maincpu" tag the first tag used is cpu 0.
+// Work out which fbneo cpu each MAME cpu tag is. "maincpu" is always cpu 0 (without a
+// "maincpu" tag the first tag used is cpu 0). Every other tag gets the first unused cpu,
+// in the order the driver registered them, which can reach the highest address used with
+// that tag: PGM registers 68k, z80, arm7 and its "prot" cheats (arm7, 0x18xxxxxx) mustn't
+// end up on the z80. A tag no cpu fits is left without one and its cheats get skipped.
+// Needs the driver's cpus registered, except with bCheatsPretend (libretro, before the driver's init).
 void CheatScriptBeginFile(const char* pszFileText)
 {
 	char szFound[SCRIPT_MAX_TAGS][SCRIPT_TAG_LEN];
+	UINT64 nFoundMax[SCRIPT_MAX_TAGS];
 	INT32 nFound = 0;
 	INT32 bHaveMain = 0;
 
@@ -248,19 +355,27 @@ void CheatScriptBeginFile(const char* pszFileText)
 	for (const char* p = pszFileText; *p; p++) {
 		if (*p != '@') continue;
 
-		// walk back over "tag.xy"
+		// walk back over "tag.[l|p]xy"
 		const char* e = p;
 		const char* s = p;
 		while (s > pszFileText && ScriptIsWordChar(s[-1])) s--;
 		if (e - s < 2) continue;
 
-		char space = tolower(e[-2]);
-		if (!strchr("pdiorm3", space) || !strchr("bwdqBWDQ", e[-1])) continue;
-		if (e - s == 2) continue; // no tag, default cpu
-		if (e[-3] != '.') continue;
+		const char* pDot = NULL;
+		for (const char* q = s; q < e; q++) {
+			if (*q == '.') pDot = q;
+		}
+		if (pDot == NULL) continue; // no tag, default cpu
+
+		const char* pSpec = pDot + 1;
+		if (e - pSpec == 3 && (tolower(*pSpec) == 'l' || tolower(*pSpec) == 'p')) pSpec++;
+		if (e - pSpec != 2) continue;
+
+		char space = tolower(pSpec[0]);
+		if (!strchr("pdiorm3", space) || !strchr("bwdqBWDQ", pSpec[1])) continue;
 
 		char szTag[SCRIPT_TAG_LEN];
-		INT32 nLen = (INT32)((e - 3) - s);
+		INT32 nLen = (INT32)(pDot - s);
 		if (nLen <= 0 || nLen >= SCRIPT_TAG_LEN) continue;
 		memcpy(szTag, s, nLen);
 		szTag[nLen] = 0;
@@ -277,20 +392,79 @@ void CheatScriptBeginFile(const char* pszFileText)
 		// a rom region is only taken as a cpu when it has a usual cpu name ("sub", "audiocpu")
 		if (space == 'm' && !ScriptIsCpuRegionName(szName)) continue;
 
-		INT32 bKnown = 0;
+		INT32 nTag = -1;
 		for (INT32 i = 0; i < nFound; i++) {
-			if (strcmp(szFound[i], szName) == 0) bKnown = 1;
+			if (strcmp(szFound[i], szName) == 0) nTag = i;
 		}
-		if (!bKnown && nFound < SCRIPT_MAX_TAGS) {
-			strcpy(szFound[nFound++], szName);
+		if (nTag == -1) {
+			if (nFound >= SCRIPT_MAX_TAGS) continue;
+			nTag = nFound++;
+			strcpy(szFound[nTag], szName);
+			nFoundMax[nTag] = 0;
+		}
+
+		UINT64 nAddress;
+		INT32 nSize = (tolower(e[-1]) == 'b') ? 1 : ((tolower(e[-1]) == 'w') ? 2 : ((tolower(e[-1]) == 'd') ? 4 : 8));
+		if (ScriptLiteralAddress(p + 1, &nAddress) && nAddress + nSize - 1 > nFoundMax[nTag]) {
+			nFoundMax[nTag] = nAddress + nSize - 1;
 		}
 	}
 
+	INT32 bUsed[SCRIPT_MAX_TAGS + 1];
+	memset(bUsed, 0, sizeof(bUsed));
+	INT32 nFirst = 0;
+
 	if (bHaveMain || nFound == 0) {
-		strcpy(szScriptCpuTag[nScriptCpuTags++], "maincpu");
+		strcpy(szScriptCpuTag[nScriptCpuTags], "maincpu");
+		nScriptCpuMap[nScriptCpuTags++] = 0;
+		bUsed[0] = 1;
+	} else {
+		// no "maincpu" tag, the first one used is the main cpu
+		strcpy(szScriptCpuTag[nScriptCpuTags], szFound[0]);
+		nScriptCpuMap[nScriptCpuTags++] = 0;
+		bUsed[0] = 1;
+		nFirst = 1;
 	}
-	for (INT32 i = 0; i < nFound && nScriptCpuTags < SCRIPT_MAX_TAGS; i++) {
-		strcpy(szScriptCpuTag[nScriptCpuTags++], szFound[i]);
+
+	INT32 nCpus = (cheat_core_init_pointer < SCRIPT_MAX_TAGS) ? cheat_core_init_pointer : SCRIPT_MAX_TAGS;
+
+	for (INT32 i = nFirst; i < nFound && nScriptCpuTags < SCRIPT_MAX_TAGS; i++) {
+		if (bCheatsPretend) {
+			// the cpus aren't there yet, number the tags in order so no cheat gets
+			// dropped (ScriptMemToken() skips the cpu checks in this mode too)
+			strcpy(szScriptCpuTag[nScriptCpuTags], szFound[i]);
+			nScriptCpuMap[nScriptCpuTags++] = i - nFirst + 1;
+			continue;
+		}
+
+		INT32 nCpu = -1;
+
+		for (INT32 j = 1; j < nCpus && nCpu == -1; j++) {
+			if (!bUsed[j] && ScriptCpuHint(szFound[i], j) && ScriptCpuFits(j, nFoundMax[i])) nCpu = j;
+		}
+		for (INT32 j = 1; j < nCpus && nCpu == -1; j++) {
+			if (!bUsed[j] && ScriptCpuFits(j, nFoundMax[i])) nCpu = j;
+		}
+
+		TCHAR szTag[SCRIPT_TAG_LEN];
+		INT32 k;
+		for (k = 0; szFound[i][k]; k++) szTag[k] = (UINT8)szFound[i][k];
+		szTag[k] = 0;
+
+		if (nCpu != -1) {
+			TCHAR szCpuName[32];
+			const char* pszCpuName = cpus[nCpu].cpuconfig->cpu_name;
+			for (k = 0; pszCpuName[k] && k < 31; k++) szCpuName[k] = (UINT8)pszCpuName[k];
+			szCpuName[k] = 0;
+
+			bUsed[nCpu] = 1;
+			bprintf(0, _T("Cheat engine: cpu tag \"%s\" is cpu #%d (%s).\n"), szTag, nCpu, szCpuName);
+		} else {
+			bprintf(0, _T("Cheat engine: no cpu for tag \"%s\", its cheats are skipped.\n"), szTag);
+		}
+
+		strcpy(szScriptCpuTag[nScriptCpuTags], szFound[i]);
+		nScriptCpuMap[nScriptCpuTags++] = nCpu;
 	}
 }
 
@@ -298,7 +472,7 @@ static INT32 ScriptCpuIsBigEndian(cpu_core_config* pConfig)
 {
 	static const char* pszBigEndian[] = {
 		"68k", "SH-2", "e132xs", "M6809", "HD6309", "M6800", "HD63701", "M6803", "M6801", "NSC8015",
-		"konami", "m6805", "z8002", "H8/3002", "F8", "s2650", NULL
+		"konami", "m6805", "z8002", "H8/3002", "F8", "s2650", "sh3", NULL
 	};
 
 	if (pConfig->nAddressFlags & MB_CHEAT_ENDI_SWAP) return 0;
@@ -422,23 +596,37 @@ static INT32 ScriptParseNumber(const char* pszWord, UINT64* pnValue)
 
 static void ScriptMemToken(ScriptParser* ps, const char* pszWord)
 {
-	// pszWord is "[tag.]xy" without the '@'
-	INT32 nLen = strlen(pszWord);
-	const char* pszSpec = pszWord + nLen - 2;
+	// pszWord is "[tag.][l|p]xy" without the '@', x = space, y = size
+	const char* pszDot = strrchr(pszWord, '.');
+	const char* pszSpec = pszDot ? pszDot + 1 : pszWord;
+	INT32 nSpecLen = strlen(pszSpec);
+	INT32 nView = 0;
 	char szTag[SCRIPT_TAG_LEN] = "maincpu";
 
-	if (nLen < 2) {
-		ScriptError(ps, "bad memory access \"%s\"", pszWord);
+	if (nSpecLen == 3 && (tolower(pszSpec[0]) == 'l' || tolower(pszSpec[0]) == 'p')) {
+		nView = (tolower(pszSpec[0]) == 'l') ? EXMEM_LOGICAL : EXMEM_PHYSICAL;
+		pszSpec++;
+		nSpecLen--;
+	}
+
+	if (nSpecLen != 2) {
+		ScriptError(ps, "bad memory access \"%s@\"", pszWord);
 		return;
 	}
 
-	if (nLen > 2) {
-		if (pszSpec[-1] != '.' || nLen - 3 >= SCRIPT_TAG_LEN) {
+	if (pszDot) {
+		INT32 nTagLen = (INT32)(pszDot - pszWord);
+		if (nTagLen <= 0 || nTagLen >= SCRIPT_TAG_LEN) {
 			ScriptError(ps, "bad memory access \"%s@\"", pszWord);
 			return;
 		}
-		memcpy(szTag, pszWord, nLen - 3);
-		szTag[nLen - 3] = 0;
+		memcpy(szTag, pszWord, nTagLen);
+		szTag[nTagLen] = 0;
+	}
+
+	if (nView && !strchr("pdi3", tolower(pszSpec[0]))) {
+		ScriptError(ps, "\"%s@\": logical / physical is only for cpu address spaces", pszWord);
+		return;
 	}
 
 	char space = tolower(pszSpec[0]);
@@ -507,7 +695,7 @@ static void ScriptMemToken(ScriptParser* ps, const char* pszWord)
 	}
 
 	if (ps->nMemCpu < 0) {
-		ScriptError(ps, "unknown cpu \"%s\"", szTag);
+		ScriptError(ps, "no cpu for \"%s\" in this driver", szTag);
 		return;
 	}
 
@@ -520,7 +708,7 @@ static void ScriptMemToken(ScriptParser* ps, const char* pszWord)
 	}
 
 	cpu_core_config* pConfig = cpus[ps->nMemCpu].cpuconfig;
-	ps->nMemFlags = 0;
+	ps->nMemFlags = nView;
 	if (ScriptCpuIsBigEndian(pConfig)) ps->nMemFlags |= EXMEM_BIGENDIAN;
 	if (strcmp(pConfig->cpu_name, "TMS34010") == 0 && ps->nMemLimit == 0) ps->nMemFlags |= EXMEM_BITADDRESS;
 }
@@ -896,7 +1084,27 @@ static void ScriptCloseCpu()
 	}
 }
 
-static INT32 ScriptMemAddress(CheatExpr* e, UINT64 nAddress, UINT32* pnAddress)
+// the cpu's read / write, or its logical / physical view for "lpb@" / "ppb@" when it has one
+static void ScriptMemAccessors(CheatExpr* e, UINT8 (**ppRead)(UINT32), void (**ppWrite)(UINT32, UINT8), INT32* pbView)
+{
+	cheat_core* pCore = &cpus[e->nCpu];
+
+	*ppRead = pCore->cpuconfig->read;
+	*ppWrite = pCore->cpuconfig->write;
+	*pbView = 0;
+
+	if ((e->nFlags & EXMEM_LOGICAL) && pCore->read_logical && pCore->write_logical) {
+		*ppRead = pCore->read_logical;
+		*ppWrite = pCore->write_logical;
+		*pbView = 1;
+	} else if ((e->nFlags & EXMEM_PHYSICAL) && pCore->read_physical && pCore->write_physical) {
+		*ppRead = pCore->read_physical;
+		*ppWrite = pCore->write_physical;
+		*pbView = 1;
+	}
+}
+
+static INT32 ScriptMemAddress(CheatExpr* e, UINT64 nAddress, INT32 bView, UINT32* pnAddress)
 {
 	if (e->nLimit) {
 		if (nAddress + e->nSize > e->nLimit) return 1;
@@ -905,8 +1113,12 @@ static INT32 ScriptMemAddress(CheatExpr* e, UINT64 nAddress, UINT32* pnAddress)
 
 	if (e->nFlags & EXMEM_BITADDRESS) nAddress >>= 3;
 
-	UINT64 nMemSize = cpus[e->nCpu].cpuconfig->nMemorySize;
-	if (nMemSize && (nMemSize & (nMemSize - 1)) == 0) {
+	// a logical / physical view handles its own address space
+	UINT64 nMemSize = bView ? 0 : cpus[e->nCpu].cpuconfig->nMemorySize;
+
+	if (nMemSize && ((nMemSize + 1) & nMemSize) == 0) {
+		// all bits set (0xffffffff, mips3's 0x1fffffff): a mask, the core works out the address itself
+	} else if (nMemSize && (nMemSize & (nMemSize - 1)) == 0) {
 		nAddress &= nMemSize - 1;	// mirror into the address bus (68k etc.)
 	} else if (nMemSize && nAddress >= nMemSize) {
 		return 1;
@@ -918,15 +1130,19 @@ static INT32 ScriptMemAddress(CheatExpr* e, UINT64 nAddress, UINT32* pnAddress)
 
 static UINT64 ScriptMemRead(CheatExpr* e, UINT64 nAddress)
 {
+	UINT8 (*pRead)(UINT32);
+	void (*pWrite)(UINT32, UINT8);
+	INT32 bView;
+	ScriptMemAccessors(e, &pRead, &pWrite, &bView);
+
 	UINT32 nAddr;
-	if (ScriptMemAddress(e, nAddress, &nAddr)) return 0;
+	if (ScriptMemAddress(e, nAddress, bView, &nAddr)) return 0;
 
 	ScriptOpenCpu(e->nCpu);
-	cpu_core_config* pConfig = cpus[e->nCpu].cpuconfig;
 
 	UINT64 nValue = 0;
 	for (INT32 i = 0; i < e->nSize; i++) {
-		UINT64 nByte = pConfig->read(nAddr + i);
+		UINT64 nByte = pRead(nAddr + i);
 		if (e->nFlags & EXMEM_BIGENDIAN) {
 			nValue = (nValue << 8) | nByte;
 		} else {
@@ -939,15 +1155,19 @@ static UINT64 ScriptMemRead(CheatExpr* e, UINT64 nAddress)
 
 static void ScriptMemWrite(CheatExpr* e, UINT64 nAddress, UINT64 nValue)
 {
+	UINT8 (*pRead)(UINT32);
+	void (*pWrite)(UINT32, UINT8);
+	INT32 bView;
+	ScriptMemAccessors(e, &pRead, &pWrite, &bView);
+
 	UINT32 nAddr;
-	if (ScriptMemAddress(e, nAddress, &nAddr)) return;
+	if (ScriptMemAddress(e, nAddress, bView, &nAddr)) return;
 
 	ScriptOpenCpu(e->nCpu);
-	cpu_core_config* pConfig = cpus[e->nCpu].cpuconfig;
 
 	for (INT32 i = 0; i < e->nSize; i++) {
 		INT32 nShift = (e->nFlags & EXMEM_BIGENDIAN) ? ((e->nSize - 1 - i) * 8) : (i * 8);
-		pConfig->write(nAddr + i, (UINT8)(nValue >> nShift));
+		pWrite(nAddr + i, (UINT8)(nValue >> nShift));
 	}
 }
 
@@ -1403,7 +1623,7 @@ static INT32 ScriptCheatIsBusy(CheatInfo* pCheat)
 	return (pCheat->nCurrent > 0 && (s->nMode == CHEAT_SCRIPT_MODE_ONOFF || s->nMode == CHEAT_SCRIPT_MODE_PARAM));
 }
 
-#if defined (BUILD_WIN32)
+#if defined (BUILD_WIN32) || defined (BUILD_QT)
 extern INT32 VidSNewTinyMsg(const TCHAR* pText, INT32 nRGB = 0, INT32 nDuration = 0, INT32 nPriority = 5);
 #endif
 
@@ -1456,7 +1676,7 @@ static void ScriptApply()
 	if (szScriptOutput[0] && pCheatScriptOutputCallback) {
 		pCheatScriptOutputCallback(szScriptOutput);
 	} else if (szScriptOutput[0]) {
-#if defined (BUILD_WIN32)
+#if defined (BUILD_WIN32) || defined (BUILD_QT)
 		TCHAR szMessage[512];
 		INT32 i;
 		for (i = 0; szScriptOutput[i] && i < 511; i++) szMessage[i] = (UINT8)szScriptOutput[i];
@@ -1742,6 +1962,11 @@ INT32 CheatApply()
 					wchar_t framestring[32];
 					swprintf(framestring, L"%X", pAddressInfo->nOriginalValue);
 					VidSNewTinyMsg(framestring, 0, 5, 5);
+#elif defined (BUILD_QT)
+					pAddressInfo->nOriginalValue = cheat_subptr->read(pAddressInfo->nAddress);
+					char framestring[32];
+					snprintf(framestring, sizeof(framestring), "%X", pAddressInfo->nOriginalValue);
+					VidSNewTinyMsg(framestring, 0, 5, 5);
 #endif
 				} else {
 					// update the cheat
@@ -1872,6 +2097,7 @@ void CheatListExit(INT32 bUndo)
 				free(pCurrentCheat->pOption[i]); // do not replace with BurnFree.
 			}
 			CheatScriptFree(pCurrentCheat->pScript);
+			free(pCurrentCheat->pszComment);
 			free(pCurrentCheat); // do not replace with BurnFree.
 		} while ((pCurrentCheat = pNextCheat) != 0);
 	}

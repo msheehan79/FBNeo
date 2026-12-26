@@ -2583,7 +2583,7 @@ static bool retro_load_game_common()
 
 		// Loading minimal savestate (handle some machine settings)
 #if HAS_CDEMU
-		snprintf_nowarn (g_autofs_path, sizeof(g_autofs_path), "%s%cfbneo%c%s.fs", g_save_dir, PATH_DEFAULT_SLASH_C(), PATH_DEFAULT_SLASH_C(), (IsCDGame() ? CDInfo_GamePrefix() : BurnDrvGetText(DRV_NAME)));
+		snprintf_nowarn (g_autofs_path, sizeof(g_autofs_path), "%s%cfbneo%c%s.fs", g_save_dir, PATH_DEFAULT_SLASH_C(), PATH_DEFAULT_SLASH_C(), (IsCDGame() ? CDInfo_NVRAMPrefix() : BurnDrvGetText(DRV_NAME)));
 #else
 		snprintf_nowarn (g_autofs_path, sizeof(g_autofs_path), "%s%cfbneo%c%s.fs", g_save_dir, PATH_DEFAULT_SLASH_C(), PATH_DEFAULT_SLASH_C(), BurnDrvGetText(DRV_NAME));
 #endif
@@ -3638,16 +3638,18 @@ INT32 QuoteRead(TCHAR** ppszQuote, TCHAR** ppszEnd, TCHAR* pszSrc)	// Read a (qu
 		e++;
 		// Find end quote
 		FIND_QT(e);
-		_tcsncpy(szQuote, s, e - s);
+		INT32 nLen = (e - s < QUOTE_MAX - 1) ? (INT32)(e - s) : QUOTE_MAX - 1;	// longer strings are cut, not written past the buffer
+		_tcsncpy(szQuote, s, nLen);
 		// Zero-terminate
-		szQuote[e - s] = _T('\0');
+		szQuote[nLen] = _T('\0');
 		e++;
 	} else {													// Non-quoted string
 		// Find whitespace
 		FIND_WS(e);
-		_tcsncpy(szQuote, s, e - s);
+		INT32 nLen = (e - s < QUOTE_MAX - 1) ? (INT32)(e - s) : QUOTE_MAX - 1;
+		_tcsncpy(szQuote, s, nLen);
 		// Zero-terminate
-		szQuote[e - s] = _T('\0');
+		szQuote[nLen] = _T('\0');
 	}
 
 	if (ppszQuote) {

@@ -1,6 +1,6 @@
 #define CHEAT_MAX_ADDRESS (512)
 #define CHEAT_MAX_OPTIONS (512)
-#define CHEAT_MAX_NAME	  (128)
+#define CHEAT_MAX_NAME	  (256)			// QUOTE_MAX of the frontends
 
 extern bool bCheatsAllowed;
 extern bool bCheatsPretend;
@@ -58,11 +58,12 @@ struct CheatInfo {
 
 	TCHAR szCheatName[CHEAT_MAX_NAME];
 #ifdef __LIBRETRO__
-	TCHAR szCheatFilename[128];
+	TCHAR szCheatFilename[CHEAT_MAX_NAME];
 #endif
 	struct CheatOption* pOption[CHEAT_MAX_OPTIONS];
 
 	struct CheatScript* pScript;				// xml cheat (MAME-style), follows a different/more-advanced path.  NULL for all other formats
+	TCHAR* pszComment;							// the xml cheat's <comment> (malloc'd, lines split by \n), NULL when there's none
 };
 
 extern CheatInfo* pCheatInfo;
