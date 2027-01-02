@@ -183172,25 +183172,66 @@
 		<video type="raster" orientation="horizontal" width="384" height="224" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="sfa3ex" cloneof="sfa3" romof="sfa3" sourcefile="capcom/d_cps2_custom.cpp">
+		<comment>Hack</comment>
+		<description>Street Fighter Alpha 3 EX (Hack, USA RC1)</description>
+		<year>2026</year>
+		<manufacturer>Strygo</manufacturer>
+		<rom name="sz3ex.03c" size="524288" crc="a2493b3e"/>
+		<rom name="sz3ex.04c" size="524288" crc="ef814a92"/>
+		<rom name="sz3ex.05c" size="524288" crc="cdd2e3ef"/>
+		<rom name="sz3up.06c" size="524288" crc="5d665555"/>
+		<rom name="sz3up.07c" size="524288" crc="1c11e502"/>
+		<rom name="sz3upu.08c" size="524288" crc="5b028e0b"/>
+		<rom name="sz3max.09c" size="524288" crc="b7aef8b6"/>
+		<rom name="sz3max.10b" size="524288" crc="ebd06bf4"/>
+		<rom name="sz3ex.prg" size="4194304" crc="01f56af5"/>
+		<rom name="sz3max.win" size="4194304" crc="a9f04d2b"/>
+		<rom name="sz3ex.13m" size="4194304" crc="f230dc40"/>
+		<rom name="sz3ex.15m" size="4194304" crc="16252379"/>
+		<rom name="sz3ex.17m" size="4194304" crc="7a429037"/>
+		<rom name="sz3ex.19m" size="4194304" crc="f9918534"/>
+		<rom name="sz3upu.14m" size="4194304" crc="a464b71e"/>
+		<rom name="sz3upu.16m" size="4194304" crc="9c27b2d3"/>
+		<rom name="sz3upu.18m" size="4194304" crc="a9b270ee"/>
+		<rom name="sz3upu.20m" size="4194304" crc="cfd45e7b"/>
+		<rom name="sz3max.21m" size="4194304" crc="9bf0a33d"/>
+		<rom name="sz3max.23m" size="4194304" crc="23ae1095"/>
+		<rom name="sz3max.25m" size="4194304" crc="c43d6378"/>
+		<rom name="sz3max.27m" size="4194304" crc="420e7ed2"/>
+		<rom name="sz3ex.22m" size="4194304" crc="f0ce248a"/>
+		<rom name="sz3ex.24m" size="4194304" crc="e5b740e4"/>
+		<rom name="sz3ex.26m" size="4194304" crc="8ef28d5d"/>
+		<rom name="sz3ex.28m" size="4194304" crc="9b036215"/>
+		<rom name="sz3ex.01" size="131072" crc="71df1687"/>
+		<rom name="sz3ex.02" size="131072" crc="85f35068"/>
+		<rom name="sz3max.z80" size="262144" crc="ede3db47"/>
+		<rom name="sz3ex.11m" size="4194304" crc="79e709a2"/>
+		<rom name="sz3ex.12m" size="4194304" crc="3535ab78"/>
+		<rom name="sz3max.q3" size="25165824" crc="b3037c10"/>
+		<rom name="sfz3j.key" size="20" crc="d30cca8d"/>
+		<video type="raster" orientation="horizontal" width="384" height="224" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="sfa3max" cloneof="sfa3" romof="sfa3" sourcefile="capcom/d_cps2_custom.cpp">
 		<comment>Hack</comment>
-		<description>Street Fighter Alpha 3 MAX (Hack, USA RC5)</description>
+		<description>Street Fighter Alpha 3 MAX (Hack, USA RC6)</description>
 		<year>2026</year>
 		<manufacturer>Strygo</manufacturer>
 		<rom name="sz3max.03c" size="524288" crc="dbd41e74"/>
-		<rom name="sz3max.04c" size="524288" crc="09dd5086"/>
+		<rom name="sz3max.04c" size="524288" crc="c1359942"/>
 		<rom name="sz3max.05c" size="524288" crc="d3bcaac1"/>
 		<rom name="sz3up.06c" size="524288" crc="5d665555"/>
 		<rom name="sz3up.07c" size="524288" crc="1c11e502"/>
 		<rom name="sz3upu.08c" size="524288" crc="5b028e0b"/>
-		<rom name="sz3max.09c" size="524288" crc="206bebef"/>
-		<rom name="sz3max.10b" size="524288" crc="abb35617"/>
-		<rom name="sz3max.prg" size="4194304" crc="f7b70aa0"/>
+		<rom name="sz3max.09c" size="524288" crc="b7aef8b6"/>
+		<rom name="sz3max.10b" size="524288" crc="ebd06bf4"/>
+		<rom name="sz3max.prg" size="4194304" crc="6e7a9dae"/>
 		<rom name="sz3max.win" size="4194304" crc="a9f04d2b"/>
-		<rom name="sz3max.13m" size="4194304" crc="d7ef4631"/>
-		<rom name="sz3max.15m" size="4194304" crc="e924f92f"/>
-		<rom name="sz3max.17m" size="4194304" crc="96f02be7"/>
-		<rom name="sz3max.19m" size="4194304" crc="9b2e2ecc"/>
+		<rom name="sz3max.13m" size="4194304" crc="3535c0ff"/>
+		<rom name="sz3max.15m" size="4194304" crc="a6fb72c8"/>
+		<rom name="sz3max.17m" size="4194304" crc="159d2b32"/>
+		<rom name="sz3max.19m" size="4194304" crc="469943a4"/>
 		<rom name="sz3upu.14m" size="4194304" crc="a464b71e"/>
 		<rom name="sz3upu.16m" size="4194304" crc="9c27b2d3"/>
 		<rom name="sz3upu.18m" size="4194304" crc="a9b270ee"/>
@@ -183215,11 +183256,11 @@
 	</game>
 	<game name="sfa3re" cloneof="sfa3" romof="sfa3" sourcefile="capcom/d_cps2.cpp">
 		<comment>Hack</comment>
-		<description>Street Fighter Alpha 3 Restoration (Hack, USA RC9)</description>
+		<description>Street Fighter Alpha 3 Restoration (Hack, USA RC10)</description>
 		<year>2026</year>
 		<manufacturer>Strygo</manufacturer>
-		<rom name="sz3re.03c" size="524288" crc="33de0069"/>
-		<rom name="sz3re.04c" size="524288" crc="9e919e7c"/>
+		<rom name="sz3re.03c" size="524288" crc="fcce66a9"/>
+		<rom name="sz3re.04c" size="524288" crc="3250ebaa"/>
 		<rom name="sz3.05c" merge="sz3.05c" size="524288" crc="57fd0a40"/>
 		<rom name="sz3.06c" merge="sz3.06c" size="524288" crc="f6305f8b"/>
 		<rom name="sz3.07c" merge="sz3.07c" size="524288" crc="6eab0f6f"/>
@@ -183244,7 +183285,7 @@
 	</game>
 	<game name="sfa3up" cloneof="sfa3" romof="sfa3" sourcefile="capcom/d_cps2_custom.cpp">
 		<comment>Hack</comment>
-		<description>Street Fighter Alpha 3 Upper (Hack, USA RC8)</description>
+		<description>Street Fighter Alpha 3 Upper (Hack, USA RC9)</description>
 		<year>2026</year>
 		<manufacturer>Strygo</manufacturer>
 		<rom name="sz3upu.03c" size="524288" crc="0d8e2d99"/>
@@ -183253,13 +183294,13 @@
 		<rom name="sz3up.06c" size="524288" crc="5d665555"/>
 		<rom name="sz3up.07c" size="524288" crc="1c11e502"/>
 		<rom name="sz3upu.08c" size="524288" crc="5b028e0b"/>
-		<rom name="sz3upu.09c" size="524288" crc="9451b8ac"/>
-		<rom name="sz3upu.10b" size="524288" crc="5b57ca09"/>
+		<rom name="sz3upu.09c" size="524288" crc="0394abf5"/>
+		<rom name="sz3upu.10b" size="524288" crc="5fb3fca5"/>
 		<rom name="sz3upu.prg" size="4194304" crc="b1681587"/>
-		<rom name="sz3upu.13m" size="4194304" crc="b4f2e975"/>
-		<rom name="sz3upu.15m" size="4194304" crc="0943aa0a"/>
-		<rom name="sz3upu.17m" size="4194304" crc="370019cd"/>
-		<rom name="sz3upu.19m" size="4194304" crc="cdb475cc"/>
+		<rom name="sz3upu.13m" size="4194304" crc="56286fbb"/>
+		<rom name="sz3upu.15m" size="4194304" crc="469c21ed"/>
+		<rom name="sz3upu.17m" size="4194304" crc="b46d1918"/>
+		<rom name="sz3upu.19m" size="4194304" crc="100318a4"/>
 		<rom name="sz3upu.14m" size="4194304" crc="a464b71e"/>
 		<rom name="sz3upu.16m" size="4194304" crc="9c27b2d3"/>
 		<rom name="sz3upu.18m" size="4194304" crc="a9b270ee"/>
@@ -191090,23 +191131,23 @@
 	</game>
 	<game name="sfz3dup" cloneof="sfa3" romof="sfa3" sourcefile="capcom/d_cps2_custom.cpp">
 		<comment>Hack</comment>
-		<description>Street Fighter Zero 3 Double Upper (Hack, Japan RC5)</description>
+		<description>Street Fighter Zero 3 Double Upper (Hack, Japan RC6)</description>
 		<year>2026</year>
 		<manufacturer>Strygo</manufacturer>
 		<rom name="sz3dup.03c" size="524288" crc="4443e8d1"/>
-		<rom name="sz3dup.04c" size="524288" crc="e562bf20"/>
+		<rom name="sz3dup.04c" size="524288" crc="2d8a76e4"/>
 		<rom name="sz3max.05c" size="524288" crc="d3bcaac1"/>
 		<rom name="sz3up.06c" size="524288" crc="5d665555"/>
 		<rom name="sz3up.07c" size="524288" crc="1c11e502"/>
 		<rom name="sz3upj.08c" size="524288" crc="9cb37289"/>
-		<rom name="sz3dup.09c" size="524288" crc="3f597170"/>
-		<rom name="sz3dup.10b" size="524288" crc="0f2af522"/>
-		<rom name="sz3dup.prg" size="4194304" crc="191989a0"/>
+		<rom name="sz3dup.09c" size="524288" crc="a89c6229"/>
+		<rom name="sz3dup.10b" size="524288" crc="b31c70c8"/>
+		<rom name="sz3dup.prg" size="4194304" crc="04b5e4dc"/>
 		<rom name="sz3dup.win" size="4194304" crc="c332a020"/>
-		<rom name="sz3dup.13m" size="4194304" crc="9d19634d"/>
-		<rom name="sz3dup.15m" size="4194304" crc="a2b99183"/>
-		<rom name="sz3dup.17m" size="4194304" crc="a3600ee5"/>
-		<rom name="sz3dup.19m" size="4194304" crc="f9879c5f"/>
+		<rom name="sz3dup.13m" size="4194304" crc="7fc3e583"/>
+		<rom name="sz3dup.15m" size="4194304" crc="ed661a64"/>
+		<rom name="sz3dup.17m" size="4194304" crc="200d0e30"/>
+		<rom name="sz3dup.19m" size="4194304" crc="2430f137"/>
 		<rom name="sz3upj.14m" size="4194304" crc="6847af51"/>
 		<rom name="sz3upj.16m" size="4194304" crc="30aebde8"/>
 		<rom name="sz3upj.18m" size="4194304" crc="4baa5f38"/>
@@ -191124,6 +191165,47 @@
 		<rom name="sz3max.z80" size="262144" crc="ede3db47"/>
 		<rom name="sz3.11m" merge="sz3.11m" size="4194304" crc="1c89eed1"/>
 		<rom name="sz3.12m" merge="sz3.12m" size="4194304" crc="f392b13a"/>
+		<rom name="sz3max.q3" size="25165824" crc="b3037c10"/>
+		<rom name="sfz3j.key" size="20" crc="d30cca8d"/>
+		<video type="raster" orientation="horizontal" width="384" height="224" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="sfz3exj" cloneof="sfa3" romof="sfa3" sourcefile="capcom/d_cps2_custom.cpp">
+		<comment>Hack</comment>
+		<description>Street Fighter Zero 3 EX (Hack, Japan RC1)</description>
+		<year>2026</year>
+		<manufacturer>Strygo</manufacturer>
+		<rom name="sz3exj.03c" size="524288" crc="3ddecd9b"/>
+		<rom name="sz3exj.04c" size="524288" crc="033ea534"/>
+		<rom name="sz3ex.05c" size="524288" crc="cdd2e3ef"/>
+		<rom name="sz3up.06c" size="524288" crc="5d665555"/>
+		<rom name="sz3up.07c" size="524288" crc="1c11e502"/>
+		<rom name="sz3upj.08c" size="524288" crc="9cb37289"/>
+		<rom name="sz3dup.09c" size="524288" crc="a89c6229"/>
+		<rom name="sz3dup.10b" size="524288" crc="b31c70c8"/>
+		<rom name="sz3exj.prg" size="4194304" crc="3a0eb962"/>
+		<rom name="sz3dup.win" size="4194304" crc="c332a020"/>
+		<rom name="sz3exj.13m" size="4194304" crc="b8c6f93c"/>
+		<rom name="sz3exj.15m" size="4194304" crc="5db84bd5"/>
+		<rom name="sz3exj.17m" size="4194304" crc="4fd2b535"/>
+		<rom name="sz3exj.19m" size="4194304" crc="9b3837a7"/>
+		<rom name="sz3upj.14m" size="4194304" crc="6847af51"/>
+		<rom name="sz3upj.16m" size="4194304" crc="30aebde8"/>
+		<rom name="sz3upj.18m" size="4194304" crc="4baa5f38"/>
+		<rom name="sz3upj.20m" size="4194304" crc="eae82f1b"/>
+		<rom name="sz3dup.21m" size="4194304" crc="3d130ba1"/>
+		<rom name="sz3dup.23m" size="4194304" crc="235c8109"/>
+		<rom name="sz3dup.25m" size="4194304" crc="977022db"/>
+		<rom name="sz3dup.27m" size="4194304" crc="95bb97e1"/>
+		<rom name="sz3exj.22m" size="4194304" crc="3664d2d4"/>
+		<rom name="sz3exj.24m" size="4194304" crc="6f729441"/>
+		<rom name="sz3exj.26m" size="4194304" crc="150fc28a"/>
+		<rom name="sz3exj.28m" size="4194304" crc="8cdc4150"/>
+		<rom name="sz3exj.01" size="131072" crc="68282005"/>
+		<rom name="sz3exj.02" size="131072" crc="93060585"/>
+		<rom name="sz3max.z80" size="262144" crc="ede3db47"/>
+		<rom name="sz3exj.11m" size="4194304" crc="1e16d8e2"/>
+		<rom name="sz3exj.12m" size="4194304" crc="53129eeb"/>
 		<rom name="sz3max.q3" size="25165824" crc="b3037c10"/>
 		<rom name="sfz3j.key" size="20" crc="d30cca8d"/>
 		<video type="raster" orientation="horizontal" width="384" height="224" aspectx="4" aspecty="3"/>
@@ -191218,11 +191300,11 @@
 	</game>
 	<game name="sfz3rej" cloneof="sfa3" romof="sfa3" sourcefile="capcom/d_cps2.cpp">
 		<comment>Hack</comment>
-		<description>Street Fighter Zero 3 Restoration (Hack, Japan RC9)</description>
+		<description>Street Fighter Zero 3 Restoration (Hack, Japan RC10)</description>
 		<year>2026</year>
 		<manufacturer>Strygo</manufacturer>
-		<rom name="sz3rej.03c" size="524288" crc="c452baa9"/>
-		<rom name="sz3rej.04c" size="524288" crc="44c06332"/>
+		<rom name="sz3rej.03c" size="524288" crc="6ea1e39f"/>
+		<rom name="sz3rej.04c" size="524288" crc="e116377f"/>
 		<rom name="sz3.05c" merge="sz3.05c" size="524288" crc="57fd0a40"/>
 		<rom name="sz3.06c" merge="sz3.06c" size="524288" crc="f6305f8b"/>
 		<rom name="sz3.07c" merge="sz3.07c" size="524288" crc="6eab0f6f"/>
@@ -191247,7 +191329,7 @@
 	</game>
 	<game name="sfz3up" cloneof="sfa3" romof="sfa3" sourcefile="capcom/d_cps2_custom.cpp">
 		<comment>Hack</comment>
-		<description>Street Fighter Zero 3 Upper (Hack, Japan RC8)</description>
+		<description>Street Fighter Zero 3 Upper (Hack, Japan RC9)</description>
 		<year>2026</year>
 		<manufacturer>Strygo</manufacturer>
 		<rom name="sz3upj.03c" size="524288" crc="eb909e69"/>
@@ -191256,13 +191338,13 @@
 		<rom name="sz3up.06c" size="524288" crc="5d665555"/>
 		<rom name="sz3up.07c" size="524288" crc="1c11e502"/>
 		<rom name="sz3upj.08c" size="524288" crc="9cb37289"/>
-		<rom name="sz3upj.09c" size="524288" crc="3e65ea39"/>
-		<rom name="sz3upj.10b" size="524288" crc="6d112c7e"/>
+		<rom name="sz3upj.09c" size="524288" crc="a9a0f960"/>
+		<rom name="sz3upj.10b" size="524288" crc="520195f8"/>
 		<rom name="sz3upj.prg" size="4194304" crc="1e9d4726"/>
-		<rom name="sz3upj.13m" size="4194304" crc="8a676d12"/>
-		<rom name="sz3upj.15m" size="4194304" crc="f7eae685"/>
-		<rom name="sz3upj.17m" size="4194304" crc="40351f5d"/>
-		<rom name="sz3upj.19m" size="4194304" crc="35ab4ca0"/>
+		<rom name="sz3upj.13m" size="4194304" crc="68bdebdc"/>
+		<rom name="sz3upj.15m" size="4194304" crc="b8356d62"/>
+		<rom name="sz3upj.17m" size="4194304" crc="c3581f88"/>
+		<rom name="sz3upj.19m" size="4194304" crc="e81c21c8"/>
 		<rom name="sz3upj.14m" size="4194304" crc="6847af51"/>
 		<rom name="sz3upj.16m" size="4194304" crc="30aebde8"/>
 		<rom name="sz3upj.18m" size="4194304" crc="4baa5f38"/>
@@ -194856,6 +194938,32 @@
 		<rom name="galmidw.1k" size="2048" crc="c31ada9e"/>
 		<rom name="6l.bpr" merge="6l.bpr" size="32" crc="c3ac9467"/>
 		<video type="raster" orientation="vertical" width="224" height="256" aspectx="3" aspecty="4"/>
+		<driver status="good"/>
+	</game>
+	<game name="sgemfre" cloneof="sgemf" romof="sgemf" sourcefile="capcom/d_cps2.cpp">
+		<comment>Hack</comment>
+		<description>Super Gem Fighter Mini Mix Restoration (Hack, USA RC1)</description>
+		<year>2026</year>
+		<manufacturer>Strygo</manufacturer>
+		<rom name="pcfre.03" size="524288" crc="060c1ff3"/>
+		<rom name="pcfre.04" size="524288" crc="6e9b4cfe"/>
+		<rom name="pcf.05" merge="pcf.05" size="524288" crc="215655f6"/>
+		<rom name="pcf.06" merge="pcf.06" size="524288" crc="ea6f13ea"/>
+		<rom name="pcfre.07" size="524288" crc="c6b15e93"/>
+		<rom name="pcfre.13m" size="4194304" crc="a487bf18"/>
+		<rom name="pcfre.15m" size="4194304" crc="bd0569ae"/>
+		<rom name="pcfre.17m" size="4194304" crc="66cb1a3d"/>
+		<rom name="pcfre.19m" size="4194304" crc="77f51261"/>
+		<rom name="pcf.14m" merge="pcf.14m" size="1048576" crc="0383897c"/>
+		<rom name="pcf.16m" merge="pcf.16m" size="1048576" crc="76f91084"/>
+		<rom name="pcf.18m" merge="pcf.18m" size="1048576" crc="756c3754"/>
+		<rom name="pcf.20m" merge="pcf.20m" size="1048576" crc="9ec9277d"/>
+		<rom name="pcf.01" merge="pcf.01" size="131072" crc="254e5f33"/>
+		<rom name="pcf.02" merge="pcf.02" size="131072" crc="6902f4f9"/>
+		<rom name="pcf.11m" merge="pcf.11m" size="4194304" crc="a5dea005"/>
+		<rom name="pcf.12m" merge="pcf.12m" size="4194304" crc="4ce235fe"/>
+		<rom name="pfghtj.key" size="20" crc="62297638"/>
+		<video type="raster" orientation="horizontal" width="384" height="224" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
 	<game name="sgemfa" cloneof="sgemf" romof="sgemf" sourcefile="capcom/d_cps2.cpp">
@@ -209268,6 +209376,65 @@
 		<rom name="055-s1.s1" merge="055-s1.s1" size="131072" crc="825976c1"/>
 		<rom name="055-c1.c1" merge="055-c1.c1" size="2097152" crc="b96ef460"/>
 		<rom name="055-c2.c2" merge="055-c2.c2" size="2097152" crc="15e096a7"/>
+		<rom name="055-c3.c3" merge="055-c3.c3" size="2097152" crc="54f66254"/>
+		<rom name="055-c4.c4" merge="055-c4.c4" size="2097152" crc="0b01765f"/>
+		<rom name="055-c5.c5" merge="055-c5.c5" size="2097152" crc="ee759363"/>
+		<rom name="055-c6.c6" merge="055-c6.c6" size="2097152" crc="498da52c"/>
+		<rom name="055-c7.c7" merge="055-c7.c7" size="2097152" crc="62f66888"/>
+		<rom name="055-c8.c8" merge="055-c8.c8" size="2097152" crc="fe0a235d"/>
+		<rom name="055-m1.m1" merge="055-m1.m1" size="131072" crc="f6e77cf5"/>
+		<rom name="055-v1.v1" merge="055-v1.v1" size="2097152" crc="8889596d"/>
+		<rom name="055-v2.v2" merge="055-v2.v2" size="2097152" crc="25022b27"/>
+		<rom name="055-v3.v3" merge="055-v3.v3" size="2097152" crc="83cf32c0"/>
+		<rom name="sp-s3.sp1" merge="sp-s3.sp1" size="131072" crc="91b64be3"/>
+		<rom name="sp-s2.sp1" merge="sp-s2.sp1" size="131072" crc="9036d879"/>
+		<rom name="sp-s.sp1" merge="sp-s.sp1" size="131072" crc="c7f2fa45"/>
+		<rom name="sp-u2.sp1" merge="sp-u2.sp1" size="131072" crc="e72943de"/>
+		<rom name="sp1-u2" merge="sp1-u2" size="131072" crc="62f021f4"/>
+		<rom name="sp-e.sp1" merge="sp-e.sp1" size="131072" crc="2723a5b5"/>
+		<rom name="sp1-u4.bin" merge="sp1-u4.bin" size="131072" crc="1179a30f"/>
+		<rom name="sp1-u3.bin" merge="sp1-u3.bin" size="131072" crc="2025b7a2"/>
+		<rom name="vs-bios.rom" merge="vs-bios.rom" size="131072" crc="f0e8f27d"/>
+		<rom name="sp-j2.sp1" merge="sp-j2.sp1" size="131072" crc="acede59c"/>
+		<rom name="sp1.jipan.1024" merge="sp1.jipan.1024" size="131072" crc="9fb0abe4"/>
+		<rom name="sp-45.sp1" merge="sp-45.sp1" size="524288" crc="03cc9f6a"/>
+		<rom name="sp-j3.sp1" merge="sp-j3.sp1" size="524288" crc="486cb450"/>
+		<rom name="japan-j3.bin" merge="japan-j3.bin" size="131072" crc="dff6d41f"/>
+		<rom name="sp1-j3.bin" merge="sp1-j3.bin" size="131072" crc="fbc6d469"/>
+		<rom name="neo-po.bin" merge="neo-po.bin" size="131072" crc="16d0c132"/>
+		<rom name="neo-epo.bin" merge="neo-epo.bin" size="131072" crc="d27a71f1"/>
+		<rom name="neodebug.bin" merge="neodebug.bin" size="131072" crc="698ebb7d"/>
+		<rom name="sp-1v1_3db8c.bin" merge="sp-1v1_3db8c.bin" size="131072" crc="162f0ebe"/>
+		<rom name="uni-bios_4_0.rom" merge="uni-bios_4_0.rom" size="131072" crc="a7aab458"/>
+		<rom name="uni-bios_3_3.rom" merge="uni-bios_3_3.rom" size="131072" crc="24858466"/>
+		<rom name="uni-bios_3_2.rom" merge="uni-bios_3_2.rom" size="131072" crc="a4e8b9b3"/>
+		<rom name="uni-bios_3_1.rom" merge="uni-bios_3_1.rom" size="131072" crc="0c58093f"/>
+		<rom name="uni-bios_3_0.rom" merge="uni-bios_3_0.rom" size="131072" crc="a97c89a9"/>
+		<rom name="uni-bios_2_3.rom" merge="uni-bios_2_3.rom" size="131072" crc="27664eb5"/>
+		<rom name="uni-bios_2_3o.rom" merge="uni-bios_2_3o.rom" size="131072" crc="601720ae"/>
+		<rom name="uni-bios_2_2.rom" merge="uni-bios_2_2.rom" size="131072" crc="2d50996a"/>
+		<rom name="uni-bios_2_1.rom" merge="uni-bios_2_1.rom" size="131072" crc="8dabf76b"/>
+		<rom name="uni-bios_2_0.rom" merge="uni-bios_2_0.rom" size="131072" crc="0c12c2ad"/>
+		<rom name="uni-bios_1_3.rom" merge="uni-bios_1_3.rom" size="131072" crc="b24b44a0"/>
+		<rom name="uni-bios_1_2.rom" merge="uni-bios_1_2.rom" size="131072" crc="4fa698e9"/>
+		<rom name="uni-bios_1_2o.rom" merge="uni-bios_1_2o.rom" size="131072" crc="e19d3ce9"/>
+		<rom name="uni-bios_1_1.rom" merge="uni-bios_1_1.rom" size="131072" crc="5dda0d84"/>
+		<rom name="uni-bios_1_0.rom" merge="uni-bios_1_0.rom" size="131072" crc="0ce453a0"/>
+		<rom name="neopen.sp1" merge="neopen.sp1" size="131072" crc="cb915e76"/>
+		<rom name="sm1.sm1" merge="sm1.sm1" size="131072" crc="94416d67"/>
+		<rom name="sfix.sfix" merge="sfix.sfix" size="131072" crc="c2ea0cfd"/>
+		<video type="raster" orientation="horizontal" width="304" height="224" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="kof94giga" cloneof="kof94" romof="kof94" sourcefile="neogeo/d_neogeo.cpp">
+		<comment>Hack</comment>
+		<description>The King of Fighters '94 (Giga v1.3, Hack)</description>
+		<year>2026</year>
+		<manufacturer>Gigaproto</manufacturer>
+		<rom name="055-p1.p1" size="2097152" crc="8019a41d"/>
+		<rom name="055-s1.s1" size="131072" crc="63b1acd8"/>
+		<rom name="055-c1.c1" size="2097152" crc="5cbe2e00"/>
+		<rom name="055-c2.c2" size="2097152" crc="dcf3d4f2"/>
 		<rom name="055-c3.c3" merge="055-c3.c3" size="2097152" crc="54f66254"/>
 		<rom name="055-c4.c4" merge="055-c4.c4" size="2097152" crc="0b01765f"/>
 		<rom name="055-c5.c5" merge="055-c5.c5" size="2097152" crc="ee759363"/>
@@ -229912,6 +230079,525 @@
 		<video type="raster" orientation="horizontal" width="320" height="224" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="turbosubb8" cloneof="turbosub" romof="turbosub" sourcefile="pre90s/d_esripsys.cpp">
+		<comment>Prototype</comment>
+		<description>Turbo Sub (prototype rev. TSB8)</description>
+		<year>1985</year>
+		<manufacturer>Entertainment Sciences</manufacturer>
+		<rom name="tsb8.u85" size="16384" crc="cd920709"/>
+		<rom name="tsb8.u82" size="16384" crc="9af7c67c"/>
+		<rom name="tsb8.u81" size="16384" crc="4ba55138"/>
+		<rom name="tsb8.u87" size="16384" crc="392c57c3"/>
+		<rom name="tsb8.u86" size="16384" crc="0bcaa52e"/>
+		<rom name="tsb8.u80" size="16384" crc="e7efa4bf"/>
+		<rom name="tsb8.u79" size="16384" crc="c74702dc"/>
+		<rom name="tsb8.u84" size="16384" crc="5af1f8fc"/>
+		<rom name="tsb8.u83" size="16384" crc="24c3877a"/>
+		<rom name="turbosub.u63" merge="turbosub.u63" size="16384" crc="35701532"/>
+		<rom name="27s29.u29" merge="27s29.u29" size="512" crc="d580672b"/>
+		<rom name="27s29.u28" merge="27s29.u28" size="512" crc="f7976b87"/>
+		<rom name="27s29.u27" merge="27s29.u27" size="512" crc="03ebd3ea"/>
+		<rom name="27s29.u21" merge="27s29.u21" size="512" crc="e232384b"/>
+		<rom name="27s29.u20" merge="27s29.u20" size="512" crc="0a8e44d8"/>
+		<rom name="27s29.u19" merge="27s29.u19" size="512" crc="de17e5f0"/>
+		<rom name="27s29.u18" merge="27s29.u18" size="512" crc="e33ed0a4"/>
+		<rom name="tsb8.u66" size="16384" crc="5091bf3d"/>
+		<rom name="tsb8.u69" size="16384" crc="6dda8721"/>
+		<rom name="tsb8.u68" size="16384" crc="db86b699"/>
+		<rom name="tsb8.u67" size="16384" crc="bff729ea"/>
+		<rom name="tsb8.u44" size="16384" crc="bc1f9dea"/>
+		<rom name="tsb8.u49" size="16384" crc="4f512477"/>
+		<rom name="tsb8.u54" size="16384" crc="6d811d60"/>
+		<rom name="tsb8.u59" size="16384" crc="0500f3d0"/>
+		<rom name="tsb8.u43" size="16384" crc="38fa7f84"/>
+		<rom name="tsb8.u48" size="16384" crc="e2b73a98"/>
+		<rom name="tsb8.u53" size="16384" crc="cb2100a8"/>
+		<rom name="tsb8.u58" size="16384" crc="255df9d9"/>
+		<rom name="tsb8.u42" size="16384" crc="00bfe74c"/>
+		<rom name="tsb8.u47" size="16384" crc="eabc8e08"/>
+		<rom name="tsb8.u52" size="16384" crc="e81f381f"/>
+		<rom name="tsb8.u57" size="16384" crc="76880da6"/>
+		<rom name="tsb8.u41" size="16384" crc="93210509"/>
+		<rom name="tsb8.u46" size="16384" crc="e8f23e3e"/>
+		<rom name="tsb8.u51" size="16384" crc="88fb898c"/>
+		<rom name="tsb8.u56" size="16384" crc="9398c41a"/>
+		<rom name="tsb8.u4" size="16384" crc="41178df4"/>
+		<rom name="tsb8.u14" size="16384" crc="7ca6ea75"/>
+		<rom name="tsb8.u24" size="16384" crc="d73de17f"/>
+		<rom name="tsb8.u34" size="16384" crc="383978eb"/>
+		<rom name="tsb8.u3" size="16384" crc="7d43d0d9"/>
+		<rom name="tsb8.u13" size="16384" crc="af47888e"/>
+		<rom name="tsb8.u23" size="16384" crc="cc6250fc"/>
+		<rom name="tsb8.u33" size="16384" crc="76352bb4"/>
+		<rom name="tsb8.u2" size="16384" crc="f379b9d6"/>
+		<rom name="tsb8.u12" size="16384" crc="781be78a"/>
+		<rom name="tsb8.u22" size="16384" crc="9665210b"/>
+		<rom name="tsb8.u32" size="16384" crc="3139bcaa"/>
+		<rom name="tsb8.u1" size="16384" crc="0f82059a"/>
+		<rom name="tsb8.u11" size="16384" crc="fb9957ea"/>
+		<rom name="tsb8.u21" size="16384" crc="2fe2dea4"/>
+		<rom name="tsb8.u31" size="16384" crc="ec2fc941"/>
+		<rom name="tsb8.u9" size="16384" crc="8efe1d3b"/>
+		<rom name="tsb8.u19" size="16384" crc="aedfadf8"/>
+		<rom name="tsb8.u29" size="16384" crc="6e33feca"/>
+		<rom name="tsb8.u39" size="16384" crc="6bd55a6e"/>
+		<rom name="tsb8.u8" size="16384" crc="0fe731d0"/>
+		<rom name="tsb8.u18" size="16384" crc="5e5dfcc6"/>
+		<rom name="tsb8.u28" size="16384" crc="a132c340"/>
+		<rom name="tsb8.u38" size="16384" crc="d6bd41ea"/>
+		<rom name="tsb8.u7" size="16384" crc="ba1cec21"/>
+		<rom name="tsb8.u17" size="16384" crc="7b0bee27"/>
+		<rom name="tsb8.u27" size="16384" crc="393ce06e"/>
+		<rom name="tsb8.u37" size="16384" crc="b3455eeb"/>
+		<rom name="tsb8.u6" size="16384" crc="11b91b26"/>
+		<rom name="tsb8.u16" size="16384" crc="1e36ac5e"/>
+		<rom name="tsb8.u26" size="16384" crc="2603a199"/>
+		<rom name="tsb8.u36" size="16384" crc="87f7cd28"/>
+		<rom name="27s29.u123" merge="27s29.u123" size="512" crc="b2e8770e"/>
+		<rom name="6331_snd.u2" merge="6331_snd.u2" size="32" crc="f1328a5e"/>
+		<rom name="6331_rom.u74" merge="6331_rom.u74" size="32" crc="7b72b34e"/>
+		<rom name="6331_vid.u155" merge="6331_vid.u155" size="32" crc="63371737"/>
+		<video type="raster" orientation="horizontal" width="512" height="384" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="turbosubc5" cloneof="turbosub" romof="turbosub" sourcefile="pre90s/d_esripsys.cpp">
+		<comment>Prototype</comment>
+		<description>Turbo Sub (prototype rev. TSC5)</description>
+		<year>1985</year>
+		<manufacturer>Entertainment Sciences</manufacturer>
+		<rom name="tsc5.u85" size="16384" crc="68fac402"/>
+		<rom name="tsc5.u82" size="16384" crc="2e46e200"/>
+		<rom name="tsc5.u81" size="16384" crc="8e8f17cf"/>
+		<rom name="tsc5.u87" size="16384" crc="dddb8d38"/>
+		<rom name="tsc5.u86" size="16384" crc="46623f0a"/>
+		<rom name="tsc5.u80" size="16384" crc="585a908b"/>
+		<rom name="tsc5.u79" size="16384" crc="23c5b31f"/>
+		<rom name="tsc5.u84" size="16384" crc="28d30203"/>
+		<rom name="tsc5.u83" size="16384" crc="081a8236"/>
+		<rom name="turbosub.u63" merge="turbosub.u63" size="16384" crc="35701532"/>
+		<rom name="27s29.u29" merge="27s29.u29" size="512" crc="d580672b"/>
+		<rom name="27s29.u28" merge="27s29.u28" size="512" crc="f7976b87"/>
+		<rom name="27s29.u27" merge="27s29.u27" size="512" crc="03ebd3ea"/>
+		<rom name="27s29.u21" merge="27s29.u21" size="512" crc="e232384b"/>
+		<rom name="27s29.u20" merge="27s29.u20" size="512" crc="0a8e44d8"/>
+		<rom name="27s29.u19" merge="27s29.u19" size="512" crc="de17e5f0"/>
+		<rom name="27s29.u18" merge="27s29.u18" size="512" crc="e33ed0a4"/>
+		<rom name="turbosub.u66" merge="turbosub.u66" size="8192" crc="8db3bcdb"/>
+		<rom name="turbosub.u69" merge="turbosub.u69" size="16384" crc="ad04193b"/>
+		<rom name="turbosub.u68" merge="turbosub.u68" size="16384" crc="72e3d09b"/>
+		<rom name="turbosub.u67" merge="turbosub.u67" size="16384" crc="f8ae82e9"/>
+		<rom name="turbosub.u44" merge="turbosub.u44" size="16384" crc="eaa05860"/>
+		<rom name="turbosub.u49" merge="turbosub.u49" size="16384" crc="b4170ac2"/>
+		<rom name="turbosub.u54" merge="turbosub.u54" size="16384" crc="bebf98d8"/>
+		<rom name="turbosub.u59" merge="turbosub.u59" size="16384" crc="9c1f4397"/>
+		<rom name="turbosub.u43" merge="turbosub.u43" size="16384" crc="5d76237c"/>
+		<rom name="turbosub.u48" merge="turbosub.u48" size="16384" crc="cea4e036"/>
+		<rom name="turbosub.u53" merge="turbosub.u53" size="16384" crc="1352d58a"/>
+		<rom name="turbosub.u58" merge="turbosub.u58" size="16384" crc="5024d83f"/>
+		<rom name="turbosub.u42" merge="turbosub.u42" size="16384" crc="057a1c72"/>
+		<rom name="turbosub.u47" merge="turbosub.u47" size="16384" crc="10def494"/>
+		<rom name="turbosub.u52" merge="turbosub.u52" size="16384" crc="070d07d6"/>
+		<rom name="turbosub.u57" merge="turbosub.u57" size="16384" crc="5ddb0458"/>
+		<rom name="turbosub.u41" merge="turbosub.u41" size="16384" crc="014bb06b"/>
+		<rom name="turbosub.u46" merge="turbosub.u46" size="16384" crc="3b866e2c"/>
+		<rom name="turbosub.u51" merge="turbosub.u51" size="16384" crc="43cdcb5c"/>
+		<rom name="turbosub.u56" merge="turbosub.u56" size="16384" crc="6d116adf"/>
+		<rom name="turbosub.u4" merge="turbosub.u4" size="16384" crc="08303604"/>
+		<rom name="turbosub.u14" merge="turbosub.u14" size="16384" crc="83b26c8d"/>
+		<rom name="turbosub.u24" merge="turbosub.u24" size="16384" crc="6bbb6cb3"/>
+		<rom name="turbosub.u34" merge="turbosub.u34" size="16384" crc="7b844f4a"/>
+		<rom name="turbosub.u3" merge="turbosub.u3" size="16384" crc="825ef29c"/>
+		<rom name="turbosub.u13" merge="turbosub.u13" size="16384" crc="350cc17a"/>
+		<rom name="turbosub.u23" merge="turbosub.u23" size="16384" crc="b1531916"/>
+		<rom name="turbosub.u33" merge="turbosub.u33" size="16384" crc="0d5130cb"/>
+		<rom name="turbosub.u2" merge="turbosub.u2" size="16384" crc="a8b8c032"/>
+		<rom name="turbosub.u12" merge="turbosub.u12" size="16384" crc="a2c4badf"/>
+		<rom name="turbosub.u22" merge="turbosub.u22" size="16384" crc="97b7cf0e"/>
+		<rom name="turbosub.u32" merge="turbosub.u32" size="16384" crc="b286710e"/>
+		<rom name="turbosub.u1" merge="turbosub.u1" size="16384" crc="88b0a7a9"/>
+		<rom name="turbosub.u11" merge="turbosub.u11" size="16384" crc="9f0ff723"/>
+		<rom name="turbosub.u21" merge="turbosub.u21" size="16384" crc="b4122fe2"/>
+		<rom name="turbosub.u31" merge="turbosub.u31" size="16384" crc="3fa15c78"/>
+		<rom name="turbosub.u9" merge="turbosub.u9" size="16384" crc="9a03eadf"/>
+		<rom name="turbosub.u19" merge="turbosub.u19" size="16384" crc="498253b8"/>
+		<rom name="turbosub.u29" merge="turbosub.u29" size="16384" crc="809c374f"/>
+		<rom name="turbosub.u39" merge="turbosub.u39" size="16384" crc="3e4e0681"/>
+		<rom name="turbosub.u8" merge="turbosub.u8" size="16384" crc="01118737"/>
+		<rom name="turbosub.u18" merge="turbosub.u18" size="16384" crc="39fd8e57"/>
+		<rom name="turbosub.u28" merge="turbosub.u28" size="16384" crc="0628586d"/>
+		<rom name="turbosub.u38" merge="turbosub.u38" size="16384" crc="7d597a7e"/>
+		<rom name="turbosub.u7" merge="turbosub.u7" size="16384" crc="50eea315"/>
+		<rom name="turbosub.u17" merge="turbosub.u17" size="16384" crc="8a9e19e6"/>
+		<rom name="turbosub.u27" merge="turbosub.u27" size="16384" crc="1c81a8d9"/>
+		<rom name="turbosub.u37" merge="turbosub.u37" size="16384" crc="59f978cb"/>
+		<rom name="turbosub.u6" merge="turbosub.u6" size="16384" crc="841e00bd"/>
+		<rom name="turbosub.u16" merge="turbosub.u16" size="16384" crc="d3b63d81"/>
+		<rom name="turbosub.u26" merge="turbosub.u26" size="16384" crc="867cfe32"/>
+		<rom name="turbosub.u36" merge="turbosub.u36" size="16384" crc="0d8ebc21"/>
+		<rom name="27s29.u123" merge="27s29.u123" size="512" crc="b2e8770e"/>
+		<rom name="6331_snd.u2" merge="6331_snd.u2" size="32" crc="f1328a5e"/>
+		<rom name="6331_rom.u74" merge="6331_rom.u74" size="32" crc="7b72b34e"/>
+		<rom name="6331_vid.u155" merge="6331_vid.u155" size="32" crc="63371737"/>
+		<video type="raster" orientation="horizontal" width="512" height="384" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="turbosubc5s" cloneof="turbosub" romof="turbosub" sourcefile="pre90s/d_esripsys.cpp">
+		<comment>Prototype</comment>
+		<description>Turbo Sub (prototype rev. TSC5*)</description>
+		<year>1985</year>
+		<manufacturer>Entertainment Sciences</manufacturer>
+		<rom name="tsc5s.u85" size="16384" crc="fac9b606"/>
+		<rom name="tsc5s.u82" size="16384" crc="fb29b769"/>
+		<rom name="tsc5s.u81" size="16384" crc="f181c64e"/>
+		<rom name="tsc5s.u87" size="16384" crc="7a0d8ea6"/>
+		<rom name="tsc5s.u86" size="16384" crc="aa6a3b01"/>
+		<rom name="tsc5s.u80" size="16384" crc="48573252"/>
+		<rom name="tsc5s.u79" size="16384" crc="456ea95d"/>
+		<rom name="tsc5s.u84" size="16384" crc="6c788f77"/>
+		<rom name="tsc5s.u83" size="16384" crc="e8419dbd"/>
+		<rom name="turbosub.u63" merge="turbosub.u63" size="16384" crc="35701532"/>
+		<rom name="27s29.u29" merge="27s29.u29" size="512" crc="d580672b"/>
+		<rom name="27s29.u28" merge="27s29.u28" size="512" crc="f7976b87"/>
+		<rom name="27s29.u27" merge="27s29.u27" size="512" crc="03ebd3ea"/>
+		<rom name="27s29.u21" merge="27s29.u21" size="512" crc="e232384b"/>
+		<rom name="27s29.u20" merge="27s29.u20" size="512" crc="0a8e44d8"/>
+		<rom name="27s29.u19" merge="27s29.u19" size="512" crc="de17e5f0"/>
+		<rom name="27s29.u18" merge="27s29.u18" size="512" crc="e33ed0a4"/>
+		<rom name="turbosub.u66" merge="turbosub.u66" size="8192" crc="8db3bcdb"/>
+		<rom name="turbosub.u69" merge="turbosub.u69" size="16384" crc="ad04193b"/>
+		<rom name="turbosub.u68" merge="turbosub.u68" size="16384" crc="72e3d09b"/>
+		<rom name="turbosub.u67" merge="turbosub.u67" size="16384" crc="f8ae82e9"/>
+		<rom name="turbosub.u44" merge="turbosub.u44" size="16384" crc="eaa05860"/>
+		<rom name="turbosub.u49" merge="turbosub.u49" size="16384" crc="b4170ac2"/>
+		<rom name="turbosub.u54" merge="turbosub.u54" size="16384" crc="bebf98d8"/>
+		<rom name="turbosub.u59" merge="turbosub.u59" size="16384" crc="9c1f4397"/>
+		<rom name="turbosub.u43" merge="turbosub.u43" size="16384" crc="5d76237c"/>
+		<rom name="turbosub.u48" merge="turbosub.u48" size="16384" crc="cea4e036"/>
+		<rom name="turbosub.u53" merge="turbosub.u53" size="16384" crc="1352d58a"/>
+		<rom name="turbosub.u58" merge="turbosub.u58" size="16384" crc="5024d83f"/>
+		<rom name="turbosub.u42" merge="turbosub.u42" size="16384" crc="057a1c72"/>
+		<rom name="turbosub.u47" merge="turbosub.u47" size="16384" crc="10def494"/>
+		<rom name="turbosub.u52" merge="turbosub.u52" size="16384" crc="070d07d6"/>
+		<rom name="turbosub.u57" merge="turbosub.u57" size="16384" crc="5ddb0458"/>
+		<rom name="turbosub.u41" merge="turbosub.u41" size="16384" crc="014bb06b"/>
+		<rom name="turbosub.u46" merge="turbosub.u46" size="16384" crc="3b866e2c"/>
+		<rom name="turbosub.u51" merge="turbosub.u51" size="16384" crc="43cdcb5c"/>
+		<rom name="turbosub.u56" merge="turbosub.u56" size="16384" crc="6d116adf"/>
+		<rom name="turbosub.u4" merge="turbosub.u4" size="16384" crc="08303604"/>
+		<rom name="turbosub.u14" merge="turbosub.u14" size="16384" crc="83b26c8d"/>
+		<rom name="turbosub.u24" merge="turbosub.u24" size="16384" crc="6bbb6cb3"/>
+		<rom name="turbosub.u34" merge="turbosub.u34" size="16384" crc="7b844f4a"/>
+		<rom name="turbosub.u3" merge="turbosub.u3" size="16384" crc="825ef29c"/>
+		<rom name="turbosub.u13" merge="turbosub.u13" size="16384" crc="350cc17a"/>
+		<rom name="turbosub.u23" merge="turbosub.u23" size="16384" crc="b1531916"/>
+		<rom name="turbosub.u33" merge="turbosub.u33" size="16384" crc="0d5130cb"/>
+		<rom name="turbosub.u2" merge="turbosub.u2" size="16384" crc="a8b8c032"/>
+		<rom name="turbosub.u12" merge="turbosub.u12" size="16384" crc="a2c4badf"/>
+		<rom name="turbosub.u22" merge="turbosub.u22" size="16384" crc="97b7cf0e"/>
+		<rom name="turbosub.u32" merge="turbosub.u32" size="16384" crc="b286710e"/>
+		<rom name="turbosub.u1" merge="turbosub.u1" size="16384" crc="88b0a7a9"/>
+		<rom name="turbosub.u11" merge="turbosub.u11" size="16384" crc="9f0ff723"/>
+		<rom name="turbosub.u21" merge="turbosub.u21" size="16384" crc="b4122fe2"/>
+		<rom name="turbosub.u31" merge="turbosub.u31" size="16384" crc="3fa15c78"/>
+		<rom name="turbosub.u9" merge="turbosub.u9" size="16384" crc="9a03eadf"/>
+		<rom name="turbosub.u19" merge="turbosub.u19" size="16384" crc="498253b8"/>
+		<rom name="turbosub.u29" merge="turbosub.u29" size="16384" crc="809c374f"/>
+		<rom name="turbosub.u39" merge="turbosub.u39" size="16384" crc="3e4e0681"/>
+		<rom name="turbosub.u8" merge="turbosub.u8" size="16384" crc="01118737"/>
+		<rom name="turbosub.u18" merge="turbosub.u18" size="16384" crc="39fd8e57"/>
+		<rom name="turbosub.u28" merge="turbosub.u28" size="16384" crc="0628586d"/>
+		<rom name="turbosub.u38" merge="turbosub.u38" size="16384" crc="7d597a7e"/>
+		<rom name="turbosub.u7" merge="turbosub.u7" size="16384" crc="50eea315"/>
+		<rom name="turbosub.u17" merge="turbosub.u17" size="16384" crc="8a9e19e6"/>
+		<rom name="turbosub.u27" merge="turbosub.u27" size="16384" crc="1c81a8d9"/>
+		<rom name="turbosub.u37" merge="turbosub.u37" size="16384" crc="59f978cb"/>
+		<rom name="turbosub.u6" merge="turbosub.u6" size="16384" crc="841e00bd"/>
+		<rom name="turbosub.u16" merge="turbosub.u16" size="16384" crc="d3b63d81"/>
+		<rom name="turbosub.u26" merge="turbosub.u26" size="16384" crc="867cfe32"/>
+		<rom name="turbosub.u36" merge="turbosub.u36" size="16384" crc="0d8ebc21"/>
+		<rom name="27s29.u123" merge="27s29.u123" size="512" crc="b2e8770e"/>
+		<rom name="6331_snd.u2" merge="6331_snd.u2" size="32" crc="f1328a5e"/>
+		<rom name="6331_rom.u74" merge="6331_rom.u74" size="32" crc="7b72b34e"/>
+		<rom name="6331_vid.u155" merge="6331_vid.u155" size="32" crc="63371737"/>
+		<video type="raster" orientation="horizontal" width="512" height="384" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="turbosubc6" cloneof="turbosub" romof="turbosub" sourcefile="pre90s/d_esripsys.cpp">
+		<comment>Prototype</comment>
+		<description>Turbo Sub (prototype rev. TSC6)</description>
+		<year>1985</year>
+		<manufacturer>Entertainment Sciences</manufacturer>
+		<rom name="u85" size="16384" crc="d37ccb06"/>
+		<rom name="u82" size="16384" crc="1596a100"/>
+		<rom name="u81" size="16384" crc="1c8e053d"/>
+		<rom name="u87" size="16384" crc="c80d0512"/>
+		<rom name="u86" size="16384" crc="8af137d3"/>
+		<rom name="u80" size="16384" crc="6f53b658"/>
+		<rom name="u79" size="16384" crc="aa6f1db6"/>
+		<rom name="u84" size="16384" crc="e856323f"/>
+		<rom name="u83" size="16384" crc="056fc173"/>
+		<rom name="u63" size="8192" crc="e85216d4"/>
+		<rom name="27s29.u29" merge="27s29.u29" size="512" crc="d580672b"/>
+		<rom name="27s29.u28" merge="27s29.u28" size="512" crc="f7976b87"/>
+		<rom name="27s29.u27" merge="27s29.u27" size="512" crc="03ebd3ea"/>
+		<rom name="27s29.u21" merge="27s29.u21" size="512" crc="e232384b"/>
+		<rom name="27s29.u20" merge="27s29.u20" size="512" crc="0a8e44d8"/>
+		<rom name="27s29.u19" merge="27s29.u19" size="512" crc="de17e5f0"/>
+		<rom name="27s29.u18" merge="27s29.u18" size="512" crc="e33ed0a4"/>
+		<rom name="turbosub.u66" merge="turbosub.u66" size="8192" crc="8db3bcdb"/>
+		<rom name="turbosub.u69" merge="turbosub.u69" size="16384" crc="ad04193b"/>
+		<rom name="turbosub.u68" merge="turbosub.u68" size="16384" crc="72e3d09b"/>
+		<rom name="turbosub.u67" merge="turbosub.u67" size="16384" crc="f8ae82e9"/>
+		<rom name="turbosub.u44" merge="turbosub.u44" size="16384" crc="eaa05860"/>
+		<rom name="turbosub.u49" merge="turbosub.u49" size="16384" crc="b4170ac2"/>
+		<rom name="turbosub.u54" merge="turbosub.u54" size="16384" crc="bebf98d8"/>
+		<rom name="turbosub.u59" merge="turbosub.u59" size="16384" crc="9c1f4397"/>
+		<rom name="turbosub.u43" merge="turbosub.u43" size="16384" crc="5d76237c"/>
+		<rom name="turbosub.u48" merge="turbosub.u48" size="16384" crc="cea4e036"/>
+		<rom name="turbosub.u53" merge="turbosub.u53" size="16384" crc="1352d58a"/>
+		<rom name="turbosub.u58" merge="turbosub.u58" size="16384" crc="5024d83f"/>
+		<rom name="turbosub.u42" merge="turbosub.u42" size="16384" crc="057a1c72"/>
+		<rom name="turbosub.u47" merge="turbosub.u47" size="16384" crc="10def494"/>
+		<rom name="turbosub.u52" merge="turbosub.u52" size="16384" crc="070d07d6"/>
+		<rom name="turbosub.u57" merge="turbosub.u57" size="16384" crc="5ddb0458"/>
+		<rom name="turbosub.u41" merge="turbosub.u41" size="16384" crc="014bb06b"/>
+		<rom name="turbosub.u46" merge="turbosub.u46" size="16384" crc="3b866e2c"/>
+		<rom name="turbosub.u51" merge="turbosub.u51" size="16384" crc="43cdcb5c"/>
+		<rom name="turbosub.u56" merge="turbosub.u56" size="16384" crc="6d116adf"/>
+		<rom name="turbosub.u4" merge="turbosub.u4" size="16384" crc="08303604"/>
+		<rom name="turbosub.u14" merge="turbosub.u14" size="16384" crc="83b26c8d"/>
+		<rom name="turbosub.u24" merge="turbosub.u24" size="16384" crc="6bbb6cb3"/>
+		<rom name="turbosub.u34" merge="turbosub.u34" size="16384" crc="7b844f4a"/>
+		<rom name="turbosub.u3" merge="turbosub.u3" size="16384" crc="825ef29c"/>
+		<rom name="turbosub.u13" merge="turbosub.u13" size="16384" crc="350cc17a"/>
+		<rom name="turbosub.u23" merge="turbosub.u23" size="16384" crc="b1531916"/>
+		<rom name="turbosub.u33" merge="turbosub.u33" size="16384" crc="0d5130cb"/>
+		<rom name="turbosub.u2" merge="turbosub.u2" size="16384" crc="a8b8c032"/>
+		<rom name="turbosub.u12" merge="turbosub.u12" size="16384" crc="a2c4badf"/>
+		<rom name="turbosub.u22" merge="turbosub.u22" size="16384" crc="97b7cf0e"/>
+		<rom name="turbosub.u32" merge="turbosub.u32" size="16384" crc="b286710e"/>
+		<rom name="turbosub.u1" merge="turbosub.u1" size="16384" crc="88b0a7a9"/>
+		<rom name="turbosub.u11" merge="turbosub.u11" size="16384" crc="9f0ff723"/>
+		<rom name="turbosub.u21" merge="turbosub.u21" size="16384" crc="b4122fe2"/>
+		<rom name="turbosub.u31" merge="turbosub.u31" size="16384" crc="3fa15c78"/>
+		<rom name="turbosub.u9" merge="turbosub.u9" size="16384" crc="9a03eadf"/>
+		<rom name="turbosub.u19" merge="turbosub.u19" size="16384" crc="498253b8"/>
+		<rom name="turbosub.u29" merge="turbosub.u29" size="16384" crc="809c374f"/>
+		<rom name="turbosub.u39" merge="turbosub.u39" size="16384" crc="3e4e0681"/>
+		<rom name="turbosub.u8" merge="turbosub.u8" size="16384" crc="01118737"/>
+		<rom name="turbosub.u18" merge="turbosub.u18" size="16384" crc="39fd8e57"/>
+		<rom name="turbosub.u28" merge="turbosub.u28" size="16384" crc="0628586d"/>
+		<rom name="turbosub.u38" merge="turbosub.u38" size="16384" crc="7d597a7e"/>
+		<rom name="turbosub.u7" merge="turbosub.u7" size="16384" crc="50eea315"/>
+		<rom name="turbosub.u17" merge="turbosub.u17" size="16384" crc="8a9e19e6"/>
+		<rom name="turbosub.u27" merge="turbosub.u27" size="16384" crc="1c81a8d9"/>
+		<rom name="turbosub.u37" merge="turbosub.u37" size="16384" crc="59f978cb"/>
+		<rom name="turbosub.u6" merge="turbosub.u6" size="16384" crc="841e00bd"/>
+		<rom name="turbosub.u16" merge="turbosub.u16" size="16384" crc="d3b63d81"/>
+		<rom name="turbosub.u26" merge="turbosub.u26" size="16384" crc="867cfe32"/>
+		<rom name="turbosub.u36" merge="turbosub.u36" size="16384" crc="0d8ebc21"/>
+		<rom name="27s29.u123" merge="27s29.u123" size="512" crc="b2e8770e"/>
+		<rom name="6331_snd.u2" merge="6331_snd.u2" size="32" crc="f1328a5e"/>
+		<rom name="6331_rom.u74" merge="6331_rom.u74" size="32" crc="7b72b34e"/>
+		<rom name="6331_vid.u155" merge="6331_vid.u155" size="32" crc="63371737"/>
+		<video type="raster" orientation="horizontal" width="512" height="384" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="turbosubc7" cloneof="turbosub" romof="turbosub" sourcefile="pre90s/d_esripsys.cpp">
+		<comment>Prototype</comment>
+		<description>Turbo Sub (prototype rev. TSC7)</description>
+		<year>1985</year>
+		<manufacturer>Entertainment Sciences</manufacturer>
+		<rom name="mem6u85.bin" size="16384" crc="30016c8b"/>
+		<rom name="mem6u82.bin" size="16384" crc="ecb01643"/>
+		<rom name="mem6u81.bin" size="16384" crc="3938bc3d"/>
+		<rom name="mem6u87.bin" size="16384" crc="3398ddfe"/>
+		<rom name="mem6u86.bin" size="16384" crc="e4835206"/>
+		<rom name="mem6u80.bin" size="16384" crc="02cffdce"/>
+		<rom name="mem6u79.bin" size="16384" crc="2a756db2"/>
+		<rom name="mem6u84.bin" size="16384" crc="51a7f19b"/>
+		<rom name="mem6u83.bin" size="16384" crc="eef7963a"/>
+		<rom name="pcb4u63.bin" merge="turbosub.u63" size="16384" crc="35701532"/>
+		<rom name="27s29.u29" merge="27s29.u29" size="512" crc="d580672b"/>
+		<rom name="27s29.u28" merge="27s29.u28" size="512" crc="f7976b87"/>
+		<rom name="27s29.u27" merge="27s29.u27" size="512" crc="03ebd3ea"/>
+		<rom name="27s29.u21" merge="27s29.u21" size="512" crc="e232384b"/>
+		<rom name="27s29.u20" merge="27s29.u20" size="512" crc="0a8e44d8"/>
+		<rom name="27s29.u19" merge="27s29.u19" size="512" crc="de17e5f0"/>
+		<rom name="27s29.u18" merge="27s29.u18" size="512" crc="e33ed0a4"/>
+		<rom name="mem6u66.bin" size="16384" crc="5091bf3d"/>
+		<rom name="mem6u69.bin" merge="turbosub.u69" size="16384" crc="ad04193b"/>
+		<rom name="mem6u68.bin" merge="turbosub.u68" size="16384" crc="72e3d09b"/>
+		<rom name="mem6u67.bin" merge="turbosub.u67" size="16384" crc="f8ae82e9"/>
+		<rom name="mem6u44.bin" size="32768" crc="0dbcf4a8"/>
+		<rom name="mem6u49.bin" size="32768" crc="68cf6096"/>
+		<rom name="mem6u54.bin" size="32768" crc="561ed51e"/>
+		<rom name="mem6u59.bin" size="32768" crc="fff98687"/>
+		<rom name="mem6u43.bin" size="32768" crc="420b5bcb"/>
+		<rom name="mem6u48.bin" size="32768" crc="03c67463"/>
+		<rom name="mem6u53.bin" size="32768" crc="5b5c4fc8"/>
+		<rom name="mem6u58.bin" size="32768" crc="3e02ef5b"/>
+		<rom name="mem6u04.bin" size="32768" crc="a42581e8"/>
+		<rom name="mem6u14.bin" size="32768" crc="52b53a20"/>
+		<rom name="mem6u24.bin" size="32768" crc="6642da40"/>
+		<rom name="mem6u34.bin" size="32768" crc="6e230a0a"/>
+		<rom name="mem6u03.bin" size="32768" crc="ed5193ce"/>
+		<rom name="mem6u13.bin" size="32768" crc="26e71525"/>
+		<rom name="mem6u23.bin" size="32768" crc="8ce207c5"/>
+		<rom name="mem6u33.bin" size="32768" crc="ad12a7ae"/>
+		<rom name="mem6u09.bin" size="32768" crc="117811ec"/>
+		<rom name="mem6u19.bin" size="32768" crc="5c9f6c06"/>
+		<rom name="mem6u29.bin" size="32768" crc="e6414c30"/>
+		<rom name="mem6u39.bin" size="32768" crc="f61c0b65"/>
+		<rom name="mem6u08.bin" size="32768" crc="b3fb8861"/>
+		<rom name="mem6u18.bin" size="32768" crc="4adff11d"/>
+		<rom name="mem6u28.bin" size="32768" crc="7702b849"/>
+		<rom name="mem6u38.bin" size="32768" crc="138dbe03"/>
+		<rom name="27s29.u123" merge="27s29.u123" size="512" crc="b2e8770e"/>
+		<rom name="6331_snd.u2" merge="6331_snd.u2" size="32" crc="f1328a5e"/>
+		<rom name="6331_rom.u74" merge="6331_rom.u74" size="32" crc="7b72b34e"/>
+		<rom name="6331_vid.u155" merge="6331_vid.u155" size="32" crc="63371737"/>
+		<video type="raster" orientation="horizontal" width="512" height="384" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="turbosubc8" cloneof="turbosub" romof="turbosub" sourcefile="pre90s/d_esripsys.cpp">
+		<comment>Prototype</comment>
+		<description>Turbo Sub (prototype rev. TSC8)</description>
+		<year>1985</year>
+		<manufacturer>Entertainment Sciences</manufacturer>
+		<rom name="tsc8.u85" size="16384" crc="f27d048e"/>
+		<rom name="tsc8.u82" size="16384" crc="059c48de"/>
+		<rom name="tsc8.u81" size="16384" crc="3676ab4e"/>
+		<rom name="tsc8.u87" size="16384" crc="1a1c4d84"/>
+		<rom name="tsc8.u86" size="16384" crc="84ed1936"/>
+		<rom name="tsc8.u80" size="16384" crc="9c24469b"/>
+		<rom name="tsc8.u79" size="16384" crc="a547128b"/>
+		<rom name="tsc8.u84" size="16384" crc="f3b5353d"/>
+		<rom name="tsc8.u83" size="16384" crc="48ae5676"/>
+		<rom name="pcb4u63.bin" merge="turbosub.u63" size="16384" crc="35701532"/>
+		<rom name="27s29.u29" merge="27s29.u29" size="512" crc="d580672b"/>
+		<rom name="27s29.u28" merge="27s29.u28" size="512" crc="f7976b87"/>
+		<rom name="27s29.u27" merge="27s29.u27" size="512" crc="03ebd3ea"/>
+		<rom name="27s29.u21" merge="27s29.u21" size="512" crc="e232384b"/>
+		<rom name="27s29.u20" merge="27s29.u20" size="512" crc="0a8e44d8"/>
+		<rom name="27s29.u19" merge="27s29.u19" size="512" crc="de17e5f0"/>
+		<rom name="27s29.u18" merge="27s29.u18" size="512" crc="e33ed0a4"/>
+		<rom name="mem6u66.bin" size="16384" crc="5091bf3d"/>
+		<rom name="mem6u69.bin" merge="turbosub.u69" size="16384" crc="ad04193b"/>
+		<rom name="mem6u68.bin" merge="turbosub.u68" size="16384" crc="72e3d09b"/>
+		<rom name="mem6u67.bin" merge="turbosub.u67" size="16384" crc="f8ae82e9"/>
+		<rom name="mem6u44.bin" size="32768" crc="0dbcf4a8"/>
+		<rom name="mem6u49.bin" size="32768" crc="68cf6096"/>
+		<rom name="mem6u54.bin" size="32768" crc="561ed51e"/>
+		<rom name="mem6u59.bin" size="32768" crc="fff98687"/>
+		<rom name="mem6u43.bin" size="32768" crc="420b5bcb"/>
+		<rom name="mem6u48.bin" size="32768" crc="03c67463"/>
+		<rom name="mem6u53.bin" size="32768" crc="5b5c4fc8"/>
+		<rom name="mem6u58.bin" size="32768" crc="3e02ef5b"/>
+		<rom name="mem6u04.bin" size="32768" crc="a42581e8"/>
+		<rom name="mem6u14.bin" size="32768" crc="52b53a20"/>
+		<rom name="mem6u24.bin" size="32768" crc="6642da40"/>
+		<rom name="mem6u34.bin" size="32768" crc="6e230a0a"/>
+		<rom name="mem6u03.bin" size="32768" crc="ed5193ce"/>
+		<rom name="mem6u13.bin" size="32768" crc="26e71525"/>
+		<rom name="mem6u23.bin" size="32768" crc="8ce207c5"/>
+		<rom name="mem6u33.bin" size="32768" crc="ad12a7ae"/>
+		<rom name="mem6u09.bin" size="32768" crc="117811ec"/>
+		<rom name="mem6u19.bin" size="32768" crc="5c9f6c06"/>
+		<rom name="mem6u29.bin" size="32768" crc="e6414c30"/>
+		<rom name="mem6u39.bin" size="32768" crc="f61c0b65"/>
+		<rom name="mem6u08.bin" size="32768" crc="b3fb8861"/>
+		<rom name="mem6u18.bin" size="32768" crc="4adff11d"/>
+		<rom name="mem6u28.bin" size="32768" crc="7702b849"/>
+		<rom name="mem6u38.bin" size="32768" crc="138dbe03"/>
+		<rom name="27s29.u123" merge="27s29.u123" size="512" crc="b2e8770e"/>
+		<rom name="6331_snd.u2" merge="6331_snd.u2" size="32" crc="f1328a5e"/>
+		<rom name="6331_rom.u74" merge="6331_rom.u74" size="32" crc="7b72b34e"/>
+		<rom name="6331_vid.u155" merge="6331_vid.u155" size="32" crc="63371737"/>
+		<video type="raster" orientation="horizontal" width="512" height="384" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="turbosub" sourcefile="pre90s/d_esripsys.cpp">
+		<comment>Prototype</comment>
+		<description>Turbo Sub (prototype rev. TSCA)</description>
+		<year>1985</year>
+		<manufacturer>Entertainment Sciences</manufacturer>
+		<rom name="turbosub.u85" size="16384" crc="eabb9509"/>
+		<rom name="turbosub.u82" size="16384" crc="de32eb6f"/>
+		<rom name="turbosub.u81" size="16384" crc="9ae09613"/>
+		<rom name="turbosub.u87" size="16384" crc="ad2284f7"/>
+		<rom name="turbosub.u86" size="16384" crc="4f51e6fd"/>
+		<rom name="turbosub.u80" size="16384" crc="ff2e2870"/>
+		<rom name="turbosub.u79" size="16384" crc="13680923"/>
+		<rom name="turbosub.u84" size="16384" crc="7059842d"/>
+		<rom name="turbosub.u83" size="16384" crc="31b86fc6"/>
+		<rom name="turbosub.u63" size="16384" crc="35701532"/>
+		<rom name="27s29.u29" size="512" crc="d580672b"/>
+		<rom name="27s29.u28" size="512" crc="f7976b87"/>
+		<rom name="27s29.u27" size="512" crc="03ebd3ea"/>
+		<rom name="27s29.u21" size="512" crc="e232384b"/>
+		<rom name="27s29.u20" size="512" crc="0a8e44d8"/>
+		<rom name="27s29.u19" size="512" crc="de17e5f0"/>
+		<rom name="27s29.u18" size="512" crc="e33ed0a4"/>
+		<rom name="turbosub.u66" size="8192" crc="8db3bcdb"/>
+		<rom name="turbosub.u69" size="16384" crc="ad04193b"/>
+		<rom name="turbosub.u68" size="16384" crc="72e3d09b"/>
+		<rom name="turbosub.u67" size="16384" crc="f8ae82e9"/>
+		<rom name="turbosub.u44" size="16384" crc="eaa05860"/>
+		<rom name="turbosub.u49" size="16384" crc="b4170ac2"/>
+		<rom name="turbosub.u54" size="16384" crc="bebf98d8"/>
+		<rom name="turbosub.u59" size="16384" crc="9c1f4397"/>
+		<rom name="turbosub.u43" size="16384" crc="5d76237c"/>
+		<rom name="turbosub.u48" size="16384" crc="cea4e036"/>
+		<rom name="turbosub.u53" size="16384" crc="1352d58a"/>
+		<rom name="turbosub.u58" size="16384" crc="5024d83f"/>
+		<rom name="turbosub.u42" size="16384" crc="057a1c72"/>
+		<rom name="turbosub.u47" size="16384" crc="10def494"/>
+		<rom name="turbosub.u52" size="16384" crc="070d07d6"/>
+		<rom name="turbosub.u57" size="16384" crc="5ddb0458"/>
+		<rom name="turbosub.u41" size="16384" crc="014bb06b"/>
+		<rom name="turbosub.u46" size="16384" crc="3b866e2c"/>
+		<rom name="turbosub.u51" size="16384" crc="43cdcb5c"/>
+		<rom name="turbosub.u56" size="16384" crc="6d116adf"/>
+		<rom name="turbosub.u4" size="16384" crc="08303604"/>
+		<rom name="turbosub.u14" size="16384" crc="83b26c8d"/>
+		<rom name="turbosub.u24" size="16384" crc="6bbb6cb3"/>
+		<rom name="turbosub.u34" size="16384" crc="7b844f4a"/>
+		<rom name="turbosub.u3" size="16384" crc="825ef29c"/>
+		<rom name="turbosub.u13" size="16384" crc="350cc17a"/>
+		<rom name="turbosub.u23" size="16384" crc="b1531916"/>
+		<rom name="turbosub.u33" size="16384" crc="0d5130cb"/>
+		<rom name="turbosub.u2" size="16384" crc="a8b8c032"/>
+		<rom name="turbosub.u12" size="16384" crc="a2c4badf"/>
+		<rom name="turbosub.u22" size="16384" crc="97b7cf0e"/>
+		<rom name="turbosub.u32" size="16384" crc="b286710e"/>
+		<rom name="turbosub.u1" size="16384" crc="88b0a7a9"/>
+		<rom name="turbosub.u11" size="16384" crc="9f0ff723"/>
+		<rom name="turbosub.u21" size="16384" crc="b4122fe2"/>
+		<rom name="turbosub.u31" size="16384" crc="3fa15c78"/>
+		<rom name="turbosub.u9" size="16384" crc="9a03eadf"/>
+		<rom name="turbosub.u19" size="16384" crc="498253b8"/>
+		<rom name="turbosub.u29" size="16384" crc="809c374f"/>
+		<rom name="turbosub.u39" size="16384" crc="3e4e0681"/>
+		<rom name="turbosub.u8" size="16384" crc="01118737"/>
+		<rom name="turbosub.u18" size="16384" crc="39fd8e57"/>
+		<rom name="turbosub.u28" size="16384" crc="0628586d"/>
+		<rom name="turbosub.u38" size="16384" crc="7d597a7e"/>
+		<rom name="turbosub.u7" size="16384" crc="50eea315"/>
+		<rom name="turbosub.u17" size="16384" crc="8a9e19e6"/>
+		<rom name="turbosub.u27" size="16384" crc="1c81a8d9"/>
+		<rom name="turbosub.u37" size="16384" crc="59f978cb"/>
+		<rom name="turbosub.u6" size="16384" crc="841e00bd"/>
+		<rom name="turbosub.u16" size="16384" crc="d3b63d81"/>
+		<rom name="turbosub.u26" size="16384" crc="867cfe32"/>
+		<rom name="turbosub.u36" size="16384" crc="0d8ebc21"/>
+		<rom name="27s29.u123" size="512" crc="b2e8770e"/>
+		<rom name="6331_snd.u2" size="32" crc="f1328a5e"/>
+		<rom name="6331_rom.u74" size="32" crc="7b72b34e"/>
+		<rom name="6331_vid.u155" size="32" crc="63371737"/>
+		<video type="raster" orientation="horizontal" width="512" height="384" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="turkhunt" sourcefile="pst90s/d_seta2.cpp">
 		<description>Turkey Hunting USA V1.00</description>
 		<year>2001</year>
@@ -233462,6 +234148,86 @@
 		<rom name="vm3.11m" merge="vm3.11m" size="4194304" crc="e80e956e"/>
 		<rom name="vm3.12m" merge="vm3.12m" size="4194304" crc="9cd71557"/>
 		<rom name="vm3ar.q3" size="8388608" crc="fd3a78ec"/>
+		<rom name="vsavj.key" size="20" crc="36d28ab8"/>
+		<video type="raster" orientation="horizontal" width="384" height="224" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="vsavexj" cloneof="vsav" romof="vsav" sourcefile="capcom/d_cps2_custom.cpp">
+		<comment>Hack</comment>
+		<description>Vampire Savior EX (Hack, Japan RC1)</description>
+		<year>2026</year>
+		<manufacturer>Strygo</manufacturer>
+		<rom name="vsexj.03d" size="524288" crc="c1d29db9"/>
+		<rom name="vsexj.04d" size="524288" crc="74a195a4"/>
+		<rom name="vsex.05a" size="524288" crc="2b02f280"/>
+		<rom name="vm3j.06b" size="524288" crc="2c4297e0"/>
+		<rom name="vsexj.07b" size="524288" crc="0289e348"/>
+		<rom name="vm3j.08a" size="524288" crc="5773e5c9"/>
+		<rom name="vsex.09b" size="524288" crc="6428a025"/>
+		<rom name="vsex.10b" size="524288" crc="4c5ee04b"/>
+		<rom name="vsexj.prg" size="4194304" crc="d3a6bd35"/>
+		<rom name="vsex.13m" size="4194304" crc="1d901e7d"/>
+		<rom name="vsex.15m" size="4194304" crc="a5faa579"/>
+		<rom name="vsex.17m" size="4194304" crc="ea73e873"/>
+		<rom name="vsex.19m" size="4194304" crc="d947063b"/>
+		<rom name="vm3.14m" merge="vm3.14m" size="4194304" crc="c1a28e6c"/>
+		<rom name="vm3.16m" merge="vm3.16m" size="4194304" crc="194a7304"/>
+		<rom name="vm3.18m" merge="vm3.18m" size="4194304" crc="df9a9f47"/>
+		<rom name="vm3.20m" merge="vm3.20m" size="4194304" crc="c22fc3d9"/>
+		<rom name="vsex.21m" size="2097152" crc="d015d692"/>
+		<rom name="vsex.23m" size="2097152" crc="0fa94d8b"/>
+		<rom name="vsex.25m" size="2097152" crc="07f100d0"/>
+		<rom name="vsex.27m" size="2097152" crc="1ce74d45"/>
+		<rom name="vsex.22m" size="2097152" crc="a67246a8"/>
+		<rom name="vsex.24m" size="2097152" crc="e9d20a0c"/>
+		<rom name="vsex.26m" size="2097152" crc="84ea669c"/>
+		<rom name="vsex.28m" size="2097152" crc="89423a09"/>
+		<rom name="vsex.01" size="131072" crc="577efbea"/>
+		<rom name="vm3.02" merge="vm3.02" size="131072" crc="cc09faa1"/>
+		<rom name="vsex.z80" size="262144" crc="96b3dca0"/>
+		<rom name="vm3.11m" merge="vm3.11m" size="4194304" crc="e80e956e"/>
+		<rom name="vm3.12m" merge="vm3.12m" size="4194304" crc="9cd71557"/>
+		<rom name="vsex.q3" size="8388608" crc="2b748676"/>
+		<rom name="vsavj.key" size="20" crc="36d28ab8"/>
+		<video type="raster" orientation="horizontal" width="384" height="224" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="vsavex" cloneof="vsav" romof="vsav" sourcefile="capcom/d_cps2_custom.cpp">
+		<comment>Hack</comment>
+		<description>Vampire Savior EX (Hack, USA RC1)</description>
+		<year>2026</year>
+		<manufacturer>Strygo</manufacturer>
+		<rom name="vsex.03d" size="524288" crc="f7d94059"/>
+		<rom name="vsex.04d" size="524288" crc="74a714be"/>
+		<rom name="vsex.05a" size="524288" crc="2b02f280"/>
+		<rom name="vm3j.06b" size="524288" crc="2c4297e0"/>
+		<rom name="vsex.07b" size="524288" crc="fd4c6caa"/>
+		<rom name="vm3j.08a" size="524288" crc="5773e5c9"/>
+		<rom name="vsex.09b" size="524288" crc="6428a025"/>
+		<rom name="vsex.10b" size="524288" crc="4c5ee04b"/>
+		<rom name="vsex.prg" size="4194304" crc="5d969a66"/>
+		<rom name="vsex.13m" size="4194304" crc="1d901e7d"/>
+		<rom name="vsex.15m" size="4194304" crc="a5faa579"/>
+		<rom name="vsex.17m" size="4194304" crc="ea73e873"/>
+		<rom name="vsex.19m" size="4194304" crc="d947063b"/>
+		<rom name="vm3.14m" merge="vm3.14m" size="4194304" crc="c1a28e6c"/>
+		<rom name="vm3.16m" merge="vm3.16m" size="4194304" crc="194a7304"/>
+		<rom name="vm3.18m" merge="vm3.18m" size="4194304" crc="df9a9f47"/>
+		<rom name="vm3.20m" merge="vm3.20m" size="4194304" crc="c22fc3d9"/>
+		<rom name="vsex.21m" size="2097152" crc="d015d692"/>
+		<rom name="vsex.23m" size="2097152" crc="0fa94d8b"/>
+		<rom name="vsex.25m" size="2097152" crc="07f100d0"/>
+		<rom name="vsex.27m" size="2097152" crc="1ce74d45"/>
+		<rom name="vsex.22m" size="2097152" crc="a67246a8"/>
+		<rom name="vsex.24m" size="2097152" crc="e9d20a0c"/>
+		<rom name="vsex.26m" size="2097152" crc="84ea669c"/>
+		<rom name="vsex.28m" size="2097152" crc="89423a09"/>
+		<rom name="vsex.01" size="131072" crc="577efbea"/>
+		<rom name="vm3.02" merge="vm3.02" size="131072" crc="cc09faa1"/>
+		<rom name="vsex.z80" size="262144" crc="96b3dca0"/>
+		<rom name="vm3.11m" merge="vm3.11m" size="4194304" crc="e80e956e"/>
+		<rom name="vm3.12m" merge="vm3.12m" size="4194304" crc="9cd71557"/>
+		<rom name="vsex.q3" size="8388608" crc="2b748676"/>
 		<rom name="vsavj.key" size="20" crc="36d28ab8"/>
 		<video type="raster" orientation="horizontal" width="384" height="224" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
